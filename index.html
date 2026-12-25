@@ -269,6 +269,23 @@ dialog.pop::backdrop{background:rgba(4,2,3,.78);backdrop-filter:blur(4px);-webki
   nav.open .scroll{display:grid}
   nav .scroll a{font-size:17px;padding:12px}
 }
+/* FEATURES3: match graphic, calendar, share, join */
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:99px;font:700 13px/1 var(--b,inherit);text-decoration:none;color:var(--ink);border:1.5px solid rgba(251,249,249,.35);background:transparent;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip.wa{border-color:#25D366;color:#25D366}
+@media(max-width:600px){#fx .chip{min-height:34px;padding:0 11px;font-size:12px}#fx .acts{gap:6px}}
+.next .acts{grid-column:1/-1;justify-content:center;margin-top:14px}
+.next .chip{background:rgba(4,2,3,.28);border-color:rgba(251,249,249,.6)}
+.next .chip.wa{color:var(--ink);border-color:rgba(251,249,249,.6)}
+#mgOut{grid-column:1/-1;text-align:center}
+#mgOut img{width:100%;max-width:420px;border-radius:12px;margin:14px auto 6px;display:block}
+.join{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:24px}
+.join>div{border:1px solid var(--line);border-radius:18px;padding:24px;background:rgba(251,249,249,.03)}
+.join h3{font:800 34px/1 var(--h);text-transform:uppercase;margin:0 0 10px}
+.join p{margin:0 0 14px;color:var(--dim)}
+.join ul{margin:0 0 18px;padding-left:18px;color:var(--dim)}
+.join .btns{display:flex;flex-wrap:wrap;gap:10px}
 </style>
 <meta name="description" content="Fixtures, results, league table, squad and stats for Cheat Daze Football Club.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -290,7 +307,7 @@ dialog.pop::backdrop{background:rgba(4,2,3,.78);backdrop-filter:blur(4px);-webki
     <a class="brand" href="#top"><img src="crest.png" alt="Cheat Daze FC crest"><span>Cheat Daze FC</span></a>
     <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="navlinks">Menu</button>
     <div class="scroll" id="navlinks">
-      <a href="#availability" id="av-link" hidden>Availability</a><a href="#attendance" id="at-link" hidden>Attendance</a><a href="#fixtures">Fixtures</a><a href="#results">Results</a><a href="#table">Table</a><a href="#stats">Stats</a><a href="#squad">Squad</a><a href="#kits">Kits</a><a href="#watch">Video</a><a href="#staff">Staff</a><a href="#sponsors">Sponsors</a><a href="#contact">Contact</a>
+      <a href="#availability" id="av-link" hidden>Availability</a><a href="#attendance" id="at-link" hidden>Attendance</a><a href="#fixtures">Fixtures</a><a href="#results">Results</a><a href="#table">Table</a><a href="#stats">Stats</a><a href="#squad">Squad</a><a href="#kits">Kits</a><a href="#watch">Video</a><a href="#staff">Staff</a><a href="#sponsors">Sponsors</a><a href="#join">Join</a><a href="#contact">Contact</a>
     </div>
   </div>
 </nav>
@@ -454,6 +471,26 @@ dialog.pop::backdrop{background:rgba(4,2,3,.78);backdrop-filter:blur(4px);-webki
   </div>
 </section>
 
+<section class="band glow" id="join">
+  <div class="wrap">
+    <div class="head"><h2>Join the club</h2><p>Players and partners welcome</p></div>
+    <div class="join">
+      <div>
+        <h3>Play for us</h3>
+        <p>We're always looking for committed players who want to compete in the Lancashire &amp; Cheshire AFL Premier Division.</p>
+        <ul><li>Tell us your name, age and position</li><li>Your previous clubs and level</li><li>The best way to reach you</li></ul>
+        <div class="btns"><a class="btn" id="j-play" href="#">Email about a trial</a><a class="btn o" href="https://ig.me/m/cheatdazefc" target="_blank" rel="noopener">Message on Instagram</a></div>
+      </div>
+      <div>
+        <h3>Partner with us</h3>
+        <p>Put your business in front of our players, fans and followers on Instagram and YouTube.</p>
+        <ul id="j-slots"></ul>
+        <div class="btns"><a class="btn" id="j-spon" href="#">Email about sponsorship</a><a class="btn o" href="#sponsors">See our partners</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="band red" id="contact">
   <div class="wrap contact">
     <div>
@@ -500,11 +537,11 @@ const RESULTS = [
   ["Fr","2026-08-15","14:30","Cheat Daze FC",3,2,"Didsbury FC","","",""],
   ["Fr","2026-08-22","14:30","Cheat Daze FC",1,0,"Bollington United","","",""],
   ["CC","2026-09-05","14:30","Cheat Daze FC",4,1,"Stretford Paddock FC First Team","HT 2-0","Muhamed Jatta 3, Mustafa Al-Rubaiai","Abdul Nassrat 2, Muhamed Jatta, Mustafa Al-Rubaiai"],
-  ["PD","2026-09-19","14:30","Cheat Daze FC",1,0,"Manchester South End","","Billal Ahmed","Aidan Molloy"],
+  ["PD","2026-09-19","14:30","Cheat Daze FC",1,0,"Manchester South End","","","Aidan Molloy"],
   ["CC","2026-10-03","14:30","Abbey Hey FC Reserves",2,3,"Cheat Daze FC","HT 1-2","Aidan Molloy 3","Muhamed Jatta 2, Abdul Nassrat"],
   ["PD","2026-10-10","15:00","AFC Stockport",4,2,"Cheat Daze FC","","Ibrahim Al Khaddar, Aidan Molloy","Abdul Nassrat"],
   ["CC","2026-10-17","14:30","IFG Macclesfield Shadow Youth",3,3,"Cheat Daze FC","Pens 3-2, HT 0-2","Muhamed Jatta, Mustafa Al-Rubaiai, Mounib Eshebli","Muhamed Jatta, Sohaib Tantouch"],
-  ["PD","2026-10-31","14:30","Cheat Daze FC",8,3,"Oldham Hulmeians","","Muhamed Jatta 4, Micheal Ezeji, Mounib Eshebli 2, Billal Ahmed","Mustafa Al-Rubaiai 3, Billal Ahmed 3, Jubril Ajet, Muhamed Jatta"],
+  ["PD","2026-10-31","14:30","Cheat Daze FC",8,3,"Oldham Hulmeians","","Muhamed Jatta 4, Micheal Ezeji, Mounib Eshebli 2","Mustafa Al-Rubaiai 3, Jubril Ajet, Muhamed Jatta"],
   ["PD","2026-11-07","14:00","Bedians AFC",6,0,"Cheat Daze FC","","",""],
   ["PD","2026-11-14","14:30","Cheat Daze FC",1,1,"AFC Stockport","","Usamah Rameh",""],
   ["PD","2026-11-21","14:30","Cheat Daze FC",2,3,"AFC Oldham","","Muhamed Jatta, Nomaan Farooq","Usamah Rameh"],
@@ -572,7 +609,7 @@ const SQUAD = [
   [18,"Mansour Aldhufairi","Forward","player-18.jpg"],
   [19,"Shahzad Hussain","Midfielder","player-19.jpg"],
   [20,"Adel Beldi","Forward","player-20.jpg"],
-  [21,"Isaac Everson","Goalkeeper"],
+  // [21,"Isaac Everson","Goalkeeper"],   // off the site for now (owner, 25 Dec); availability answers for #21 are kept in the db
   [22,"Papa","Forward","player-22.jpg"],
   [23,"Rahat Ahmed","Forward","player-23.jpg"],
   [24,"Bakari Mohamoud","Midfielder","player-24.jpg"]
@@ -927,6 +964,103 @@ $("sq").innerHTML = ["Goalkeeper","Defender","Midfielder","Forward"].map(pos =>
 $("stf").innerHTML = STAFF.map(([r,n]) => `<div class="st"><div class="role">${esc(r)}</div><div class="who">${n ? esc(n) : "Name to be confirmed"}</div></div>`).join("");
 $("slots").innerHTML = SLOTS.map(([t,d]) => `<div class="slot"><b>${esc(t)}</b><span>${esc(d)} · available</span></div>`).join("");
 $("ct").innerHTML = CONTACT.map(([k,v,u]) => `<div><dt>${esc(k)}</dt><dd>${u ? `<a href="${esc(u)}">${esc(v)}</a>` : esc(v)}</dd></div>`).join("");
+/* FEATURES3: next-match graphic, add to calendar, WhatsApp share, join the club */
+(() => {
+  const OWN = /(^|\.)cheatdazefc\.com$/i.test(location.hostname);
+  const SITE = OWN ? location.origin + "/" : "https://claude.ai/artifact/68yDprrPJ9pietwbg6D4Gn";
+  const link = h => SITE + (h || "");
+  const wa = t => "https://wa.me/?text=" + encodeURIComponent(t);
+  const fmt = d => day(d).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+  const EMAIL = (CONTACT.find(c => /mail/i.test(c[0])) || [])[1] || "";
+  const GROUND = (CONTACT.find(c => /ground/i.test(c[0])) || [])[1] || CLUB.ground;
+  const where = f => f[3] === US ? GROUND : f[5];
+  const opp = f => f[3] === US ? f[4] : f[3];
+  const title = f => `${f[3]} v ${f[4]}`;
+  const p2 = n => String(n).padStart(2, "0");
+  const stamp = x => `${x.getFullYear()}${p2(x.getMonth() + 1)}${p2(x.getDate())}T${p2(x.getHours())}${p2(x.getMinutes())}00`;
+  const span = f => { const a = kick(f), b = new Date(a.getTime() + 2 * 36e5); return [a, b]; };
+  const gcal = f => { const [a, b] = span(f); return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(title(f)) +
+    "&dates=" + stamp(a) + "/" + stamp(b) + "&ctz=Europe/London&location=" + encodeURIComponent(where(f)) +
+    "&details=" + encodeURIComponent(`${COMPS[f[0]] || f[0]} · Kick-off ${f[2]}\n${link("#fixtures")}`); };
+  const ics = f => { const [a, b] = span(f), e = t => String(t).replace(/([,;\\])/g, "\\$1");
+    const body = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Cheat Daze FC//Fixtures//EN", "BEGIN:VEVENT", `UID:${f[1]}-cdfc@cheatdazefc.com`, `DTSTAMP:${stamp(new Date())}`,
+      `DTSTART;TZID=Europe/London:${stamp(a)}`, `DTEND;TZID=Europe/London:${stamp(b)}`, `SUMMARY:${e(title(f))}`, `LOCATION:${e(where(f))}`,
+      `DESCRIPTION:${e((COMPS[f[0]] || f[0]) + " · Kick-off " + f[2])}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    return "data:text/calendar;charset=utf-8," + encodeURIComponent(body); };
+  const calChips = (f, short) => `<a class="chip" href="${gcal(f)}" target="_blank" rel="noopener">📅 ${short ? "Calendar" : "Google Calendar"}</a>` +
+    (OWN ? `<a class="chip" href="${ics(f)}" download="cheat-daze-${f[1]}.ics">📅 ${short ? "iPhone cal" : "iPhone / Outlook"}</a>` : "");
+  const fxText = f => `⚽ ${title(f)}\n${COMPS[f[0]] || f[0]} · ${fmt(f[1])} · KO ${f[2]}\n📍 ${where(f)}\n${link("#fixtures")}`;
+  const waChip = (t, label) => `<a class="chip wa" href="${wa(t)}" target="_blank" rel="noopener">${label || "Share on WhatsApp"}</a>`;
+
+  // fixtures list: calendar + share on every row
+  const fxLis = [...$("fx").children];
+  upcoming.forEach((f, i) => { const o = fxLis[i]?.querySelector(".opp"); if (o) o.insertAdjacentHTML("beforeend", `<div class="acts">${calChips(f, 1)}${waChip(fxText(f), "WhatsApp")}</div>`); });
+
+  // next match: calendar, share, graphic
+  if (nx) {
+    $("next").insertAdjacentHTML("beforeend", `<div class="acts">${calChips(nx)}${waChip(fxText(nx))}<button class="chip" id="mgBtn" type="button">🖼 Make match graphic</button></div><div id="mgOut"></div>`);
+    $("mgBtn").onclick = () => matchGraphic(nx);
+  }
+
+  // share in match and player pop-ups
+  const popIn = $("pop-in");
+  const N = x => { const t = String(x || "").trim().replace(/\s+/g, " "); return ALIASES[t] || t; };
+  const share = () => {
+    const h = location.hash; if (popIn.querySelector(".acts.share")) return;
+    let t = "";
+    if (h.startsWith("#match-")) {
+      const m = played.find(x => "#match-" + x.date === h); if (!m) return;
+      const sc = m.home ? `${US} ${m.f}–${m.a} ${m.opp}` : `${m.opp} ${m.a}–${m.f} ${US}`;
+      const gl = String(m.goals || "").split(",").map(x => x.trim()).filter(Boolean).map(x => N(x.replace(/\s+\d+$/, "")) + (/\s(\d+)$/.test(x) && +x.match(/\s(\d+)$/)[1] > 1 ? " " + x.match(/\s(\d+)$/)[1] : "")).join(", ");
+      t = `${m.drawn ? "🤝" : m.o === "W" ? "✅" : "❌"} Full time: ${sc}\n${COMPS[m.comp] || m.comp} · ${fmt(m.date)}${gl ? "\n⚽ " + gl : ""}\n${link(h)}`;
+    } else if (h.startsWith("#player-")) {
+      const p = SQUAD.find(x => "#player-" + x[0] === h); if (!p) return;
+      t = `#${p[0]} ${p[1]} · ${p[2]} · ${US}\n${link(h)}`;
+    } else return;
+    (popIn.querySelector(".pf > div:last-child") || popIn).insertAdjacentHTML("beforeend", `<div class="acts share">${waChip(t)}</div>`);
+  };
+  new MutationObserver(share).observe(popIn, { childList: true }); share();
+
+  // join the club
+  const mail = (sub, body) => `mailto:${EMAIL}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`;
+  $("j-play").href = mail("Trial request: Cheat Daze FC", "Name:\nAge:\nPosition:\nPrevious clubs and level:\nPhone or Instagram:\n");
+  $("j-spon").href = mail("Sponsorship: Cheat Daze FC", "Business name:\nContact name:\nWhich partnership interests you:\nPhone:\n");
+  $("j-slots").innerHTML = SLOTS.length ? SLOTS.map(([t, d]) => `<li>${esc(t)}: ${esc(d)}</li>`).join("") : "<li>Tell us what you have in mind</li>";
+
+  // next-match graphic (1080x1350, Instagram portrait)
+  const crest = new Image(); crest.src = "crest.png";
+  async function matchGraphic(f) {
+    const out = $("mgOut"); out.textContent = "Making the graphic…";
+    const wait = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms))]);
+    try { await wait(Promise.all([document.fonts.load('900 200px "Big Shoulders Display"'), document.fonts.load('600 40px "Saira"')]), 2500); } catch (e) {}
+    if (!crest.complete) await wait(new Promise(r => { crest.onload = crest.onerror = r; }), 2500);
+    const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+    x.fillStyle = "#040203"; x.fillRect(0, 0, W, H);
+    const glow = (cx, cy, r, a) => { const g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, `rgba(180,0,1,${a})`); g.addColorStop(1, "rgba(180,0,1,0)"); x.fillStyle = g; x.fillRect(0, 0, W, H); };
+    glow(W, 0, 950, .8); glow(0, H, 850, .55);
+    const HF = '"Big Shoulders Display","Arial Narrow",Impact,sans-serif', BF = '"Saira",system-ui,sans-serif';
+    x.textAlign = "center";
+    if (crest.naturalWidth) x.drawImage(crest, W / 2 - 90, 70, 180, 180);
+    x.fillStyle = "#FBF9F9"; x.font = `900 150px ${HF}`; x.fillText("MATCHDAY", W / 2, 420);
+    x.fillStyle = "#ff3b3c"; x.font = `700 34px ${BF}`; x.fillText((COMPS[f[0]] || f[0]).toUpperCase(), W / 2, 480);
+    const fit = (t, size, maxW) => { let s = size; do { x.font = `900 ${s}px ${HF}`; s -= 4; } while (x.measureText(t).width > maxW && s > 30); };
+    x.fillStyle = "#FBF9F9";
+    const hn = f[3].toUpperCase(), an = f[4].toUpperCase();
+    fit(hn, 100, 940); x.fillText(hn, W / 2, 630);
+    x.font = `900 90px ${HF}`; x.fillStyle = "#ff3b3c"; x.fillText("V", W / 2, 735); x.fillStyle = "#FBF9F9";
+    fit(an, 100, 940); x.fillText(an, W / 2, 840);
+    const k = kick(f);
+    x.fillStyle = "#B40001"; const bx = 140, by = 920, bw = W - 280, bh = 200; x.beginPath(); x.roundRect ? x.roundRect(bx, by, bw, bh, 26) : x.rect(bx, by, bw, bh); x.fill();
+    x.fillStyle = "#FBF9F9"; x.font = `900 76px ${HF}`; x.fillText(`${WD[k.getDay()].toUpperCase()} ${k.getDate()} ${MON[k.getMonth()].toUpperCase()}`, W / 2, by + 92);
+    x.font = `700 38px ${BF}`; x.fillText(`KICK-OFF ${f[2]}`, W / 2, by + 152);
+    const v = (f[3] === US ? CLUB.ground : f[5]).toUpperCase();
+    x.font = `600 30px ${BF}`; let vs = 30; while (x.measureText("📍 " + v).width > 940 && vs > 18) { vs -= 2; x.font = `600 ${vs}px ${BF}`; }
+    x.fillText("📍 " + v, W / 2, 1185);
+    x.fillStyle = "#B40001"; x.fillRect(0, H - 90, W, 90); x.fillStyle = "#FBF9F9"; x.font = `900 52px ${HF}`; x.fillText("CHEAT DAZE FC", W / 2, H - 28);
+    let url; try { url = c.toDataURL("image/png"); } catch (e) { out.textContent = "Sorry, the graphic couldn't be made on this device."; return; }
+    out.innerHTML = `<img src="${url}" alt="Matchday graphic: ${esc(f[3])} v ${esc(f[4])}"><p class="sample">On iPhone: press and hold the picture, then tap Save to Photos. On a computer: right-click and save it.</p>`;
+  }
+})();
 /* ================= Availability: owner and Editors only =================
    Uses SQUAD and FIXTURES above. Answers, called-off sessions and the training
    time and place are in the page's database, whose access rules let only the
