@@ -525,13 +525,8 @@ const CLUB = {
   updated: "25 Dec 2026"
 };
 
-// Competition codes as FA Full-Time shows them
 const COMPS = { PD: "League", CC: "Cup", Fr: "Friendly" };
 
-// Played: code, date, kick-off, home team, home goals, away goals, away team, note, our scorers (optional)
-// Results: code, date, ko, home, home goals, away goals, away, note, scorers, assists,
-//   line-up, player of the match, yellow cards, red cards, YouTube video link (all optional)
-// scorers/assists as "Name 2, Name" (no number = 1), from the Sheet's Fixtures & results tab
 const RESULTS = [
   ["Fr","2026-08-08","14:30","Cheat Daze FC",4,0,"Chadderton Cott","","",""],
   ["Fr","2026-08-15","14:30","Cheat Daze FC",3,2,"Didsbury FC","","",""],
@@ -550,7 +545,6 @@ const RESULTS = [
   ["PD","2026-12-19","14:00","Manchester South End",2,2,"Cheat Daze FC","","Ibrahim Najeh, Abdul Nassrat","Abdul Nassrat, Abdulkader Benaida"]
 ];
 
-// Coming up: code, date, kick-off, home team, away team, venue
 const FIXTURES = [
   ["PD","2027-01-09","14:30","Cheat Daze FC","Wythenshawe Wanderers","Astley Sports Village"],
   ["PD","2027-01-16","14:00","Winton Wanderers","Cheat Daze FC","Brookhouse Playing Fields Pitch 1 Grass"],
@@ -569,8 +563,6 @@ const FIXTURES = [
   ["PD","2027-05-08","14:00","Wythenshawe Wanderers","Cheat Daze FC","William Scholes Playing Fields Main Pitch Grass"]
 ];
 
-// League table as FA Full-Time shows it, top team first: team, P, W, D, L, GD, Pts, note
-// Leave empty to show only our own league record, worked out from RESULTS.
 const TABLE = [
   ["Manchester South End",13,7,3,3,18,24,""],
   ["AFC Oldham",12,8,0,4,-1,24,""],
@@ -587,7 +579,6 @@ const TABLE = [
   ["Winton Wanderers",13,1,0,12,-65,3,""]
 ];
 
-// Squad: shirt number, name, position, photo file (optional)
 const SQUAD = [
   [1,"Hamzah Berardi","Goalkeeper","player-1.jpg"],
   [2,"Ibrahim Al Khaddar","Defender","player-2.jpg"],
@@ -609,42 +600,31 @@ const SQUAD = [
   [18,"Mansour Aldhufairi","Forward","player-18.jpg"],
   [19,"Shahzad Hussain","Midfielder","player-19.jpg"],
   [20,"Adel Beldi","Forward","player-20.jpg"],
-  // [21,"Isaac Everson","Goalkeeper"],   // off the site for now (owner, 25 Dec); availability answers for #21 are kept in the db
   [22,"Papa","Forward","player-22.jpg"],
   [23,"Rahat Ahmed","Forward","player-23.jpg"],
   [24,"Bakari Mohamoud","Midfielder","player-24.jpg"]
 ];
 
-// Player stats: name (as on the squad list), goals, assists. Leave empty to hide the charts.
 const STATS = [];
 
-// Staff: role, name ("" shows as to be confirmed)
 const STAFF = [
   ["Chairman","Muhammad Abdullah"],["First team manager","Sam Sesay"],["Coach","Josh Whittaker"]
 ];
 
-// Sponsorship slots still open
 const SLOTS = [
   ["Sleeve partner","Shirt sleeve, all kits"],["Training wear partner","Training tops and warm-ups"]
 ];
 
-// Contact details ("" shows as to be added)
-// Contact: label, text shown, link (optional)
 const CONTACT = [
   ["Email","cheatdazefc@gmail.com","mailto:cheatdazefc@gmail.com"],
   ["Instagram","@cheatdazefc","https://www.instagram.com/cheatdazefc/"],
   ["YouTube","@CHEATDAZEFC","https://www.youtube.com/@CHEATDAZEFC"],
   ["Home ground","Astley Sports Village, Yew Tree Lane, Dukinfield SK16 5BL",""]
 ];
-// Latest YouTube video: id, title, upload date, thumbnail file (refresh in the Sunday update)
 const VIDEO = ["4r7V5v6XbC0","WE PLAYED THE BEST 5s TEAM IN MANCHESTER!","2026-12-23","yt-latest.jpg"];
-// Other spellings used in the Sheet, mapped to the Squad name
 const ALIASES = { "Sam Rameh": "Usamah Rameh", "Abdual Nassrat": "Abdul Nassrat", "Ibrahim Alkhaddar": "Ibrahim Al Khaddar", "Noman Farooq": "Nomaan Farooq", "Ibrahim Nejeh": "Ibrahim Najeh", "Bilal Ahmed": "Billal Ahmed", "Adel": "Adel Beldi", "AbdelKader Benaida": "Abdulkader Benaida" };
-// Player of the Month, oldest first (newest is featured): month, player, reason
 const POTM_MONTH = [];
-// Match photos: match date -> photo files beside index.html
 const MATCH_PHOTOS = {};
-// Instagram strip: photo file, post link, caption
 const INSTAGRAM = [];
 /* ============================ end of club data ============================ */
 
@@ -656,7 +636,6 @@ const WD = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturda
 const dateCell = d => { const x = day(d); return `<div class="date"><b>${x.getDate()}</b>${MON[x.getMonth()]}</div>`; };
 const US = CLUB.name;
 
-// a result from our point of view
 const view = r => { const home = r[3] === US; const f = home ? r[4] : r[5], a = home ? r[5] : r[4];
   let o = f > a ? "W" : f < a ? "L" : "D";
   const pens = /Pens (\d+)-(\d+)/.exec(r[7]);
@@ -670,7 +649,6 @@ $("league").textContent = `${CLUB.league} · ${CLUB.season}`;
 $("est").textContent = `Est. ${CLUB.founded}`;
 $("updated").textContent = `From the club's FA Full-Time page, last updated ${CLUB.updated}. League is the Premier Division, Cup is the CC competition.`;
 
-// next match
 const now = new Date();
 const kick = f => { const x = day(f[1]); const [h,m] = f[2].split(":").map(Number); x.setHours(h, m); return x; };
 const upcoming = FIXTURES.filter(f => kick(f).getTime() + 2*36e5 > now.getTime());
@@ -699,7 +677,6 @@ $("fx").innerHTML = upcoming.map(f => { const home = f[3] === US; return `<li>${
 $("rs").innerHTML = [...played].reverse().map(m => `<li>${dateCell(m.date)}<div class="opp">${esc(m.opp)} <small>${m.home ? "Home" : "Away"} · ${esc(COMPS[m.comp] || m.comp)}${m.note ? " · " + esc(m.note) : ""}${m.goals ? `<br>Goals: ${esc(m.goals)}` : ""}${m.assists ? `<br>Assists: ${esc(m.assists)}` : ""}</small></div><div class="score">${m.f}–${m.a} <span class="res ${m.drawn ? "D" : m.o}">${m.drawn ? "D" : m.o}</span></div></li>`).join("");
 $("form").innerHTML = played.slice(-5).map(m => { const o = m.drawn ? "D" : m.o; return `<span class="res ${o}" title="${esc(m.opp)} ${m.f}–${m.a}">${o}</span>`; }).join("");
 
-// table
 const rec = ms => ({ p: ms.length, w: ms.filter(m => m.f > m.a).length, d: ms.filter(m => m.f === m.a).length, l: ms.filter(m => m.f < m.a).length,
   gf: ms.reduce((s,m) => s + m.f, 0), ga: ms.reduce((s,m) => s + m.a, 0) });
 const L = rec(league); L.pts = L.w*3 + L.d; L.t = US;
@@ -711,7 +688,6 @@ $("tbl").innerHTML = `<thead><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>
   rows.map((r,i) => `<tr class="${r.t===US?"us":""}"><td class="pos">${hasTable ? i+1 : "–"}</td><td>${esc(r.t)}</td><td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.gd>0?"+":""}${r.gd}</td><td>${r.pts}${r.note ? "*" : ""}</td></tr>`).join("") + `</tbody>`;
 $("tblnote").textContent = hasTable ? `Table from FA Full-Time, last updated ${CLUB.updated}.${rows.some(r => r.note) ? " * Points adjustment made by the league." : ""}` : `Our league record so far, worked out from the results above. The full table goes here once it's added.`;
 
-// stats
 const ord = n => n + (["th","st","nd","rd"][(n%100-20)%10] || ["th","st","nd","rd"][n%100] || "th");
 const comp = played.filter(m => m.comp !== "Fr");
 const A = rec(comp);
@@ -721,7 +697,6 @@ $("figs").innerHTML = [...(hasTable ? [[ord(rows.findIndex(r => r.t === US) + 1)
   .map(([v,l,r]) => `<div><b class="${r?"r":""}">${v}</b><span>${l}</span></div>`).join("");
 const bars = (i, el) => { const top = STATS.filter(p => p[i] > 0).sort((a,b) => b[i] - a[i] || a[0].localeCompare(b[0])); const mx = top[0]?.[i] || 1;
   $(el).innerHTML = top.map(p => `<div class="bar"><span class="n">${esc(p[0])}</span><span class="t"><i style="width:${p[i]/mx*100}%"></i></span><b>${p[i]}</b></div>`).join(""); };
-// Totals worked out from each match's scorers and assists
 const tally = {};
 const addUp = (str, i) => str.split(",").map(x => x.trim()).filter(Boolean).forEach(x => {
   const m = x.match(/^(.*?)\s+(\d+)$/); const name = (m ? m[1] : x).trim(), n = m ? +m[2] : 1;
@@ -735,12 +710,10 @@ $("gbox").hidden = !hasG; $("abox").hidden = !hasA; $("pstats").hidden = !hasG &
 $("pstats").classList.toggle("one", hasG !== hasA);
 $("statnote").textContent = hasG || hasA ? (hasA ? "Goals and assists in league and cup matches, from the club's match records." : "Goals in league and cup matches, from the club's match records. Assists will appear here once the club adds them.") : "Top scorers and assists will appear here once the club adds them.";
 
-// latest video
 if (VIDEO && VIDEO[0]) { const v = $("vid"); v.href = "https://www.youtube.com/watch?v=" + VIDEO[0];
   v.innerHTML = `<div class="th" style="background-image:url('${VIDEO[3]}')" role="img" aria-label="Video thumbnail"></div><div><small>New on YouTube · ${new Date(VIDEO[2]+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}</small><h3>${esc(VIDEO[1])}</h3><span class="go">Watch on YouTube</span></div>`; }
 else $("watch").hidden = true;
 
-// squad
 $("sq").innerHTML = ["Goalkeeper","Defender","Midfielder","Forward"].map(pos =>
   `<div class="pg"><h3>${pos}s</h3><div class="grid">${SQUAD.filter(p => p[2]===pos).sort((a,b)=>a[0]-b[0]).map(p => { const w = p[1].trim().split(/\s+/), ln = w.pop(), fn = w.join(" ");
     return `<div class="pl${p[3] ? " ph" : ""}"${p[3] ? ` style="background-image:linear-gradient(180deg,transparent 35%,rgba(4,2,3,.92) 85%),url('${esc(p[3])}')"` : ""}><span class="no">${p[0]}</span><span class="fn">${esc(fn) || "&nbsp;"}</span><span class="ln">${esc(ln)}</span><span class="ps">#${p[0]} · ${pos}</span></div>`; }).join("")}</div></div>`).join("");
@@ -765,7 +738,6 @@ $("sq").innerHTML = ["Goalkeeper","Defender","Midfielder","Forward"].map(pos =>
   const sum = (list, k) => list.filter(([n]) => key(n) === k).reduce((s, [, c]) => s + c, 0);
   const res = m => m.drawn ? "D" : m.o;
 
-  // match pages
   const matchHtml = m => {
     const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : "";
     const list = l => l.map(([n, c]) => esc(n) + (c > 1 ? " " + c : "")).join(", ");
@@ -781,7 +753,6 @@ $("sq").innerHTML = ["Goalkeeper","Defender","Midfielder","Forward"].map(pos =>
   const openMatch = m => open(matchHtml(m), "match-" + m.date);
   const lis = [...$("rs").children]; [...M].reverse().forEach((m, i) => { if (lis[i]) { tap(lis[i], () => openMatch(m)); lis[i].setAttribute("aria-label", `Match details: ${m.opp}`); } });
 
-  // player profiles
   const stats = p => { const k = key(p[1]);
     const g = C.reduce((s, m) => s + sum(names(m.goals), k), 0), a = C.reduce((s, m) => s + sum(names(m.assists), k), 0);
     return { k, g, a, apps: C.filter(m => m.lineup.some(n => key(n) === k)).length, potm: C.filter(m => m.potm.some(n => key(n) === k)).length,
@@ -797,7 +768,6 @@ $("sq").innerHTML = ["Goalkeeper","Defender","Midfielder","Forward"].map(pos =>
   const openPlayer = p => { open(profile(p), "player-" + p[0]); popIn.querySelectorAll(".log button").forEach(b => b.onclick = () => openMatch(M.find(m => m.date === b.dataset.d))); };
   $("sq").querySelectorAll(".pl").forEach(el => { const no = +(el.querySelector(".ps")?.textContent.match(/#(\d+)/) || [])[1]; const p = SQUAD.find(x => x[0] === no); if (p) { tap(el, () => openPlayer(p)); el.setAttribute("aria-label", `Profile: ${p[1]}`); } });
 
-  // leaderboards
   const board = (title, note, rows, unit) => rows.length ? `<div class="lbc"><h4>${title}</h4><p>${note}</p><ol>${rows.slice(0, 5).map(([n, v]) => `<li><span>${esc(n)}</span><b>${v}</b></li>`).join("")}</ol></div>` : "";
   const top = obj => Object.entries(obj).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   const runs = {}, cur = {};
@@ -810,7 +780,6 @@ $("sq").innerHTML = ["Goalkeeper","Defender","Midfielder","Forward"].map(pos =>
     + board("Clean sheets", "Goalkeepers, league and cup", has.lineup ? top(cs) : []);
   if (lb) { $("lbg").insertAdjacentHTML("afterbegin", lb); $("leaderboards").hidden = false; }
 
-  // player of the month
   const pm = POTM_MONTH.filter(x => x[1]);
   if (pm.length) { const [mo, who, why] = pm[pm.length - 1], p = sq[key(who)];
     $("potm-main").innerHTML = `<div class="ph"${p?.[3] ? ` style="background-image:url('${esc(p[3])}');color:transparent"` : ""}>${p ? p[0] : ""}</div><div><div class="k">Player of the Month · ${esc(mo)}</div><h2>${esc(N(who))}</h2>${why ? `<p>${esc(why)}</p>` : ""}${p ? `<p style="margin-top:22px"><button class="btn o" id="potm-btn">See profile</button></p>` : ""}</div>`;
@@ -818,11 +787,9 @@ $("sq").innerHTML = ["Goalkeeper","Defender","Midfielder","Forward"].map(pos =>
     $("potm-past").innerHTML = (pm.length > 1 ? `<span style="background:none;padding-left:0;color:var(--dim)">Past winners</span>` : "") + pm.slice(0, -1).reverse().map(([m, w]) => `<span><b>${esc(m)}</b>${esc(N(w))}</span>`).join("");
     $("potm").hidden = false; }
 
-  // instagram strip
   const ig = INSTAGRAM.filter(x => x[0] && x[1]);
   if (ig.length) { $("ig").innerHTML = ig.map(([img, url, cap]) => `<a href="${esc(url)}" target="_blank" rel="noopener"><img src="${esc(img)}" alt="${esc(cap || "Instagram post")}" loading="lazy">${cap ? `<span>${esc(cap)}</span>` : ""}</a>`).join(""); $("instagram").hidden = false; }
 
-  // open from a shared link
   const h = location.hash.match(/^#(match|player)-(.+)$/);
   if (h) { if (h[1] === "match") { const m = M.find(x => x.date === h[2]); if (m) openMatch(m); } else { const p = SQUAD.find(x => String(x[0]) === h[2]); if (p) openPlayer(p); } }
 })();
@@ -842,7 +809,6 @@ $("sq").innerHTML = ["Goalkeeper","Defender","Midfielder","Forward"].map(pos =>
   const score = m => m.home ? `${m.f}–${m.a}` : `${m.a}–${m.f}`;
   const res = m => m.drawn ? "D" : m.o;
 
-  // per-player numbers, league and cup
   const P = {};
   const get = n => P[K(n)] ||= { name: N(n), g: 0, a: 0, apps: 0, potm: 0, y: 0, r: 0, hat: 0, run: 0, cur: 0 };
   C.forEach(m => {
@@ -855,7 +821,6 @@ $("sq").innerHTML = ["Goalkeeper","Defender","Midfielder","Forward"].map(pos =>
   });
   SQUAD.forEach(p => get(p[1]));
 
-  // 1. next match preview
   if (nx) {
     const opp = nx[3] === US ? nx[4] : nx[3], home = nx[3] === US;
     const ti = TABLE.findIndex(t => same(t[0], opp)), tr = TABLE[ti];
@@ -868,7 +833,6 @@ $("sq").innerHTML = ["Goalkeeper","Defender","Midfielder","Forward"].map(pos =>
       <div><small>${home ? "Home" : "Away"} · ${esc(nx[5])}</small><a class="btn" href="${map}" target="_blank" rel="noopener">Directions</a></div></div>`);
   }
 
-  // 2. badges on profiles, 6. matchday graphic in match pages
   const badges = p => [p.hat && `Hat-trick${p.hat > 1 ? " ×" + p.hat : ""}`, p.run >= 3 && `Scored in ${p.run} in a row`, p.g >= 10 ? "10 goals" : p.g >= 5 && "5 goals", p.a >= 5 && "5 assists", p.potm >= 3 && "3× Player of the Match"].filter(Boolean);
   const popIn = $("pop-in");
   const enhance = () => {
@@ -915,11 +879,9 @@ $("sq").innerHTML = ["Goalkeeper","Defender","Midfielder","Forward"].map(pos =>
       if (navigator.canShare?.({ files: [f] })) { out.insertAdjacentHTML("beforeend", `<button class="btn o" id="gfxShare">Share or save</button>`); $("gfxShare").onclick = () => navigator.share({ files: [f] }).catch(() => {}); } } catch (e) {} });
   }
 
-  // 3. goals + assists leaderboard
   const ga = Object.values(P).filter(p => p.g + p.a > 0).sort((a, b) => (b.g + b.a) - (a.g + a.a) || b.g - a.g || a.name.localeCompare(b.name));
   if (ga.length) { $("lbg").insertAdjacentHTML("afterbegin", `<div class="lbc"><h4>Goals + assists</h4><p>League and cup</p><ol>${ga.slice(0, 5).map(p => `<li><span>${esc(p.name)} <small class="more">${p.g}G ${p.a}A</small></span><b>${p.g + p.a}</b></li>`).join("")}</ol></div>`); $("leaderboards").hidden = false; }
 
-  // 4. compare two players
   const pool = Object.values(P).filter(p => p.g + p.a + p.apps + p.potm > 0 || SQUAD.some(s => K(s[1]) === K(p.name))).sort((a, b) => (b.g + b.a) - (a.g + a.a) || a.name.localeCompare(b.name));
   if (pool.length >= 2) {
     const opts = pool.map((p, i) => `<option value="${i}">${esc(p.name)}</option>`).join("");
@@ -931,7 +893,6 @@ $("sq").innerHTML = ["Goalkeeper","Defender","Midfielder","Forward"].map(pos =>
     $("cmpA").onchange = $("cmpB").onchange = draw; draw(); $("compare").hidden = false;
   }
 
-  // 5. season story
   const lg = M.filter(m => m.comp === "PD");
   if (lg.length) {
     let pts = 0; const pp = lg.map(m => (pts += m.f > m.a ? 3 : m.f === m.a ? 1 : 0, { m, pts }));
@@ -952,7 +913,6 @@ $("sq").innerHTML = ["Goalkeeper","Defender","Midfielder","Forward"].map(pos =>
     $("journey").hidden = false;
   }
 
-  // 7. phones: show 5 then "Show all", tidier menu
   [["fx", "fixtures"], ["rs", "results"]].forEach(([id, w]) => { const ul = $(id), n = ul.children.length;
     if (n > 5) { ul.classList.add("clip"); ul.insertAdjacentHTML("afterend", `<button class="showall" id="${id}-all">Show all ${n} ${w}</button>`);
       $(id + "-all").onclick = e => { const open = ul.classList.toggle("clip"); e.target.textContent = open ? `Show all ${n} ${w}` : "Show fewer"; }; } });
@@ -992,17 +952,14 @@ $("ct").innerHTML = CONTACT.map(([k,v,u]) => `<div><dt>${esc(k)}</dt><dd>${u ? `
   const fxText = f => `⚽ ${title(f)}\n${COMPS[f[0]] || f[0]} · ${fmt(f[1])} · KO ${f[2]}\n📍 ${where(f)}\n${link("#fixtures")}`;
   const waChip = (t, label) => `<a class="chip wa" href="${wa(t)}" target="_blank" rel="noopener">${label || "Share on WhatsApp"}</a>`;
 
-  // fixtures list: calendar + share on every row
   const fxLis = [...$("fx").children];
   upcoming.forEach((f, i) => { const o = fxLis[i]?.querySelector(".opp"); if (o) o.insertAdjacentHTML("beforeend", `<div class="acts">${calChips(f, 1)}${waChip(fxText(f), "WhatsApp")}</div>`); });
 
-  // next match: calendar, share, graphic
   if (nx) {
     $("next").insertAdjacentHTML("beforeend", `<div class="acts">${calChips(nx)}${waChip(fxText(nx))}<button class="chip" id="mgBtn" type="button">🖼 Make match graphic</button></div><div id="mgOut"></div>`);
     $("mgBtn").onclick = () => matchGraphic(nx);
   }
 
-  // share in match and player pop-ups
   const popIn = $("pop-in");
   const N = x => { const t = String(x || "").trim().replace(/\s+/g, " "); return ALIASES[t] || t; };
   const share = () => {
@@ -1021,13 +978,11 @@ $("ct").innerHTML = CONTACT.map(([k,v,u]) => `<div><dt>${esc(k)}</dt><dd>${u ? `
   };
   new MutationObserver(share).observe(popIn, { childList: true }); share();
 
-  // join the club
   const mail = (sub, body) => `mailto:${EMAIL}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`;
   $("j-play").href = mail("Trial request: Cheat Daze FC", "Name:\nAge:\nPosition:\nPrevious clubs and level:\nPhone or Instagram:\n");
   $("j-spon").href = mail("Sponsorship: Cheat Daze FC", "Business name:\nContact name:\nWhich partnership interests you:\nPhone:\n");
   $("j-slots").innerHTML = SLOTS.length ? SLOTS.map(([t, d]) => `<li>${esc(t)}: ${esc(d)}</li>`).join("") : "<li>Tell us what you have in mind</li>";
 
-  // next-match graphic (1080x1350, Instagram portrait)
   const crest = new Image(); crest.src = "crest.png";
   async function matchGraphic(f) {
     const out = $("mgOut"); out.textContent = "Making the graphic…";
@@ -1071,7 +1026,6 @@ $("ct").innerHTML = CONTACT.map(([k,v,u]) => `<div><dt>${esc(k)}</dt><dd>${u ? `
   const user = await window.claude?.use?.("user");
   if (!((await user?.canEdit()) ?? false)) return;
   for (const id of ["availability","av-link","attendance","at-link"]) $(id).hidden = false;
-  // Each of the two opens as its own view; any other link goes back to the homepage.
   let homeY = scrollY, linked = false;
   const route = () => {
     const id = location.hash.slice(1), was = document.body.dataset.view, now = ["availability","attendance"].includes(id) ? id : "";
@@ -1156,7 +1110,6 @@ $("ct").innerHTML = CONTACT.map(([k,v,u]) => `<div><dt>${esc(k)}</dt><dd>${u ? `
   /* ---- Training register: who actually turned up. One saved entry per player per session. ---- */
   const atState = t => { $("at-state").textContent = t; $("at-state").hidden = !t; };
   let came = {}, board = null, atReady = false, atSel = null, atPicked = false, timer = 0;
-  // every training Wednesday so far this season, newest first
   const past = () => {
     const now = new Date(), out = [], d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     d.setDate(d.getDate() - (d.getDay() - TRAINING_DAY + 7) % 7);
@@ -1182,7 +1135,6 @@ $("ct").innerHTML = CONTACT.map(([k,v,u]) => `<div><dt>${esc(k)}</dt><dd>${u ? `
     $("at-pick").scrollLeft = sx;
     if (keep?.startsWith("at-") && document.activeElement?.id !== keep) $(keep)?.focus({ preventScroll: true });
   };
-  // Visitors may read only this small summary: the best five, once three sessions have been taken.
   const best = () => {
     const done = counted();
     const run = p => { let n = 0; for (const e of done) { if (!there(e.id, p)) break; n++; } return n; };
