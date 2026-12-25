@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat Daze FC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Saira:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#040203;--ink:#FBF9F9;--red:#B40001;--maroon:#960001;--dim:#b9b1b1;--line:#2a1a1b;--card:#120708;
+--h:"Big Shoulders Display","Dharma Gothic","Oswald","Arial Narrow",Impact,sans-serif;--b:"Saira","Eurostile","Microgramma",system-ui,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--b);overflow-x:clip}
+img{max-width:100%;display:block}
+[hidden]{display:none!important}
+a{color:inherit}
+h1,h2,h3{font-family:var(--h);font-weight:800;line-height:1.02;margin:0;text-transform:uppercase;letter-spacing:.01em}
+h2{font-size:clamp(40px,6vw,64px)}
+h3{font-size:26px}
+p{margin:0 0 1em;max-width:62ch}
+.band{position:relative;padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto;position:relative}
+.glow{background:radial-gradient(60% 70% at 0% 0%,rgba(180,0,1,.55),transparent 70%),radial-gradient(50% 60% at 100% 100%,rgba(150,0,1,.5),transparent 70%),var(--bg)}
+.red{background:var(--red)}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:28px}
+.head p{color:var(--dim);margin:0}
+.sample{font-size:13px;color:var(--dim);margin-top:14px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:rgba(251,249,249,.1);color:var(--dim)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:rgba(4,2,3,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:8px max(5vw,16px)}
+nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+nav .brand img{width:40px;height:40px}
+nav .brand span{font:800 24px/1 var(--h);text-transform:uppercase}
+nav .scroll{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav .scroll a{flex:none;text-decoration:none;font-weight:600;font-size:15px;padding:12px 10px;color:var(--dim);border-radius:8px}
+nav .scroll a:hover,nav .scroll a:focus-visible{color:var(--ink);background:rgba(180,0,1,.35)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media(max-width:700px){nav .brand span{display:none}}
+
+/* hero */
+.hero{min-height:min(88vh,860px);display:grid;align-items:center;overflow:hidden;
+background:radial-gradient(42% 55% at 72% 46%,rgba(180,0,1,.95),rgba(150,0,1,.35) 55%,transparent 75%),radial-gradient(35% 45% at 4% 96%,rgba(180,0,1,.55),transparent 70%),radial-gradient(30% 35% at 100% 0%,rgba(150,0,1,.5),transparent 70%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;width:100%}
+.hero h1{font-size:clamp(58px,10vw,128px);font-weight:900;line-height:.92}
+.hero .lede{font-size:clamp(17px,1.6vw,19px);color:#e9e2e2;margin:22px 0 28px}
+.crestbig{width:min(100%,460px);justify-self:center;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6))}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;font-weight:700;text-decoration:none;background:var(--ink);color:var(--bg)}
+.btn.o{background:transparent;color:var(--ink);border:1.5px solid rgba(251,249,249,.5)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.crestbig{order:-1;width:min(70%,300px)}.hero{min-height:0}}
+
+/* next match */
+.next{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px 24px;text-align:center}
+.next .team{font:800 clamp(26px,4vw,44px)/1 var(--h);text-transform:uppercase}
+.next .vs{font:900 clamp(40px,7vw,80px)/1 var(--h)}
+.next .meta{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;font-weight:600}
+.count{grid-column:1/-1;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.count div{background:rgba(4,2,3,.35);border-radius:12px;padding:10px 16px;min-width:84px}
+.count b{display:block;font:800 40px/1 var(--h)}
+.count small{font-size:13px;opacity:.85}
+
+/* matches */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(24px,4vw,48px)}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.date{font:800 15px/1.1 var(--h);text-transform:uppercase;color:var(--dim);text-align:center}
+.date b{display:block;font-size:30px;color:var(--ink)}
+.opp{font-weight:700;font-size:17px}
+.opp small{display:block;font-weight:500;font-size:13px;color:var(--dim)}
+.score{font:800 28px/1 var(--h);display:flex;align-items:center;gap:10px}
+.res{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;font:700 14px/1 var(--b)}
+.W{background:#1e9e4a;color:#fff}.D{background:var(--ink);color:var(--bg)}.L{background:var(--red);color:#fff}
+.ko{font:800 24px/1 var(--h)}
+.form{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+
+/* table */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:12px 10px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;font-weight:600;color:var(--dim)}
+td:nth-child(2),th:nth-child(2){text-align:left;width:100%}
+td:last-child{font:800 22px/1 var(--h)}
+tr.us{background:linear-gradient(90deg,var(--red),var(--maroon))}
+tr.us td{border-color:transparent;font-weight:700}
+.pos{font:800 20px/1 var(--h);color:var(--dim)}
+tr.us .pos{color:var(--ink)}
+
+/* stats */
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px;margin-bottom:40px;background:var(--line);border-radius:16px;overflow:hidden}
+.figs div{background:var(--card);padding:20px}
+.figs b{display:block;font:900 clamp(48px,6vw,72px)/1 var(--h)}
+.figs b.r{color:#ff3b3c}
+.figs span{color:var(--dim);font-size:15px}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr) 36px;gap:12px;align-items:center}
+.bar .n{font-weight:600}
+.bar .t{height:26px;border-radius:6px;background:rgba(251,249,249,.06);overflow:hidden}
+.bar .t i{display:block;height:100%;background:linear-gradient(90deg,var(--maroon),var(--red))}
+#best-attendance .bar{grid-template-columns:minmax(90px,190px) minmax(0,1fr) 52px}
+.bar b{font:800 24px/1 var(--h);text-align:right}
+
+/* squad */
+.pg{margin-top:34px}
+.pg h3{color:var(--dim);font-size:22px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:14px}
+.pl{position:relative;overflow:hidden;border-radius:16px;padding:18px;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;background:radial-gradient(90% 80% at 100% 0%,rgba(180,0,1,.55),transparent 70%),var(--card);border:1px solid var(--line)}
+.pl.ph .no{color:rgba(251,249,249,.35)}
+.pl.ph{min-height:260px;background-size:cover;background-position:center 30%}
+.pl .no{position:absolute;top:4px;right:14px;font:900 84px/1 var(--h);color:rgba(251,249,249,.14)}
+.pl .fn{font-size:14px;color:var(--dim)}
+.pl .ln{font:800 30px/1 var(--h);text-transform:uppercase}
+.pl .ps{font-size:13px;margin-top:8px;color:var(--dim)}
+
+/* kits */
+.kits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.kit{border-radius:18px;overflow:hidden;background:#cfcfcf}
+.kit.gk{background:#2c2c2c}
+.kit img{width:100%;aspect-ratio:8/9;object-fit:cover}
+.kit div{background:var(--card);padding:14px 18px}
+.kit h3{font-size:28px}
+.kit p{margin:4px 0 0;color:var(--dim);font-size:15px}
+
+/* staff */
+.staff{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px}
+.st{border-top:3px solid var(--red);padding:16px 0 0}
+.st .role{font:800 26px/1.05 var(--h);text-transform:uppercase}
+.st .who{color:var(--dim);margin-top:6px}
+
+/* sponsors */
+.main-sp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center;margin-bottom:36px}
+.wordmark{background:var(--ink);color:var(--red);border-radius:20px;display:grid;place-items:center;min-height:200px;padding:28px;text-align:center}
+.wordmark b{font:900 clamp(48px,7vw,84px)/.9 var(--h);text-transform:uppercase;letter-spacing:.02em}
+.wordmark small{display:block;font-weight:700;color:var(--maroon);margin-top:8px}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.slot{border:1.5px dashed rgba(251,249,249,.3);border-radius:16px;padding:20px;min-height:130px;display:flex;flex-direction:column;justify-content:space-between}
+.slot b{font:800 24px/1.05 var(--h);text-transform:uppercase}
+.slot span{color:var(--dim);font-size:14px}
+@media(max-width:760px){.main-sp{grid-template-columns:1fr}}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.rows{display:grid;gap:0;border-top:1px solid rgba(251,249,249,.25)}
+.rows div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:1px solid rgba(251,249,249,.25)}
+.rows dt{font-weight:600;opacity:.8}
+.rows dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.rows dd.tbc{font-weight:500;opacity:.75}
+@media(max-width:760px){.contact{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;justify-content:space-between;color:var(--dim);font-size:14px}
+footer img{width:56px;height:56px}
+
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pl{padding:14px}.pl .ln{font-size:24px}.pl .no{font-size:64px}.pl.ph{min-height:0;aspect-ratio:4/5;background-position:center 15%}table{font-size:13px}th,td{padding:10px 4px}td:nth-child(2){white-space:normal;line-height:1.25}td:last-child{font-size:18px}.bar{grid-template-columns:minmax(90px,120px) minmax(0,1fr) 30px}.list li{grid-template-columns:54px minmax(0,1fr) auto}}
+.vid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center;color:inherit;text-decoration:none}
+.vid .th{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#111 center/cover}
+.vid .th::after{content:"";position:absolute;left:50%;top:50%;width:76px;height:54px;margin:-27px 0 0 -38px;border-radius:14px;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='%23fff'/%3E%3C/svg%3E") center/34px no-repeat;box-shadow:0 8px 30px rgba(0,0,0,.5);transition:transform .2s}
+.vid:hover .th::after{transform:scale(1.08)}
+.vid h3{font-size:clamp(28px,3.4vw,44px);line-height:1.02;margin:6px 0 12px}
+.vid small{color:var(--dim);font-size:15px}
+.vid .go{display:inline-block;margin-top:16px;font-weight:700;border-bottom:2px solid var(--red)}
+@media(max-width:700px){.vid{grid-template-columns:1fr}}
+/* availability (owner and Editors only) */
+#availability button{font:600 16px/1.2 var(--b);color:var(--ink);min-height:44px;border-radius:10px;border:1px solid rgba(251,249,249,.35);background:var(--card);padding:0 16px;cursor:pointer}
+#availability button:disabled{opacity:.5;cursor:default}
+#availability .av-pick{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 14px;margin:0 -4px 14px;scrollbar-width:thin}
+#availability .av-pick button{flex:none;display:grid;gap:2px;text-align:left;padding:10px 14px;max-width:190px}
+.av-pick span{font-size:14px;font-weight:500;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#availability .av-pick [aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.av-pick [aria-pressed=true] span{color:var(--ink)}
+.av-figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:linear-gradient(100deg,var(--red),var(--maroon));border-radius:16px;margin:18px 0 12px}
+.av-figs div{padding:14px 18px}.av-figs b{display:block;font:900 clamp(48px,8vw,80px)/1 var(--h)}
+.av-pos,.av-acts{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:14px}.av-acts{gap:8px}
+.av-off{color:#ff8d8d;font-weight:700}
+.av-squad{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 48px}
+.av-squad h3{color:var(--dim);font-size:22px;margin:24px 0 8px}
+.av-squad .list li{grid-template-columns:40px minmax(0,1fr) auto}
+.av-no{font:800 30px/1 var(--h);color:var(--dim);text-align:center}
+.av-seg{display:flex;gap:6px}#availability .av-seg button{min-width:52px;padding:0 10px}
+#availability .av-seg .in[aria-pressed=true]{background:#1e8a44;border-color:#1e8a44}
+#availability .av-seg .out[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+#av-msg{min-height:24px;margin:12px 0 0;white-space:pre-line}
+@media(max-width:600px){.av-squad .list li{grid-template-columns:34px minmax(0,1fr) auto;gap:8px}.av-figs div{padding:12px}}
+
+/* Availability and Attendance open as their own views from the menu, off the homepage */
+#availability,#attendance,body[data-view]>header,body[data-view]>section{display:none}
+body[data-view=availability]>#availability,body[data-view=attendance]>#attendance{display:block;min-height:80vh}
+nav .scroll a[aria-current]{color:var(--ink);background:var(--red)}
+.home-link{display:inline-flex;align-items:center;min-height:44px;margin-bottom:12px;font-weight:600}
+/* training register (owner and Editors only) and public best attendance */
+#attendance button{font:600 16px/1.2 var(--b);color:var(--ink);min-height:44px;border-radius:10px;border:1px solid rgba(251,249,249,.35);background:var(--card);padding:0 16px;cursor:pointer}
+#attendance button:disabled{opacity:.5;cursor:default}
+#attendance .av-pick{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 14px;margin:0 -4px 14px;scrollbar-width:thin}
+#attendance .av-pick button{flex:none;display:grid;gap:2px;text-align:left;padding:10px 14px}
+#attendance .av-pick [aria-pressed=true]{background:var(--red);border-color:var(--red)}
+#attendance .list [aria-pressed=true]{background:#1e8a44;border-color:#1e8a44}
+#attendance .list button{min-width:92px}
+#at-msg{min-height:24px;margin:12px 0 0}
+
+/* FEATURES: profiles, leaderboards, POTM, match pages, Instagram */
+.pl.tap,#rs li.tap{cursor:pointer}
+.pl.tap{transition:transform .15s,border-color .15s}.pl.tap:hover{transform:translateY(-3px);border-color:rgba(251,249,249,.35)}
+.pl.tap:focus-visible,#rs li.tap:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+#rs li.tap:hover .opp{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px}
+.more{color:var(--dim);font-size:13px}
+dialog.pop{width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);overflow:auto}
+dialog.pop::backdrop{background:rgba(4,2,3,.78);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.pop .x{position:sticky;top:10px;float:right;margin:10px 10px 0 0;width:44px;height:44px;border-radius:99px;border:0;background:rgba(4,2,3,.7);color:var(--ink);font-size:26px;line-height:1;cursor:pointer;z-index:2}
+.pop .in{padding:clamp(18px,4vw,32px)}
+.pop h2{font:900 clamp(34px,6vw,56px)/.95 var(--h);text-transform:uppercase;margin:0 0 8px}
+.pop h4{font:800 20px/1.1 var(--h);text-transform:uppercase;margin:24px 0 10px;letter-spacing:.02em}
+.pop .sub{color:var(--dim);margin:0}
+.pf{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:22px;align-items:end}
+.pf .ph{aspect-ratio:4/5;border-radius:14px;background:radial-gradient(90% 80% at 100% 0%,rgba(180,0,1,.55),transparent 70%),#1a0b0c;background-size:cover;background-position:center 20%;display:grid;place-items:center;font:900 84px/1 var(--h);color:rgba(251,249,249,.2)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:2px;background:var(--line);border-radius:14px;overflow:hidden;margin-top:20px}
+.tiles div{background:#0b0405;padding:14px}.tiles b{display:block;font:900 40px/1 var(--h)}.tiles span{font-size:13px;color:var(--dim)}
+.log{list-style:none;margin:0;padding:0}.log li{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.log button{all:unset;cursor:pointer}.log button:hover{text-decoration:underline}
+.log small{color:var(--dim)}
+.mscore{display:flex;align-items:center;gap:14px;font:900 clamp(48px,9vw,80px)/1 var(--h);margin:12px 0}
+.kv{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 16px;margin:0}.kv dt{color:var(--dim)}.kv dd{margin:0}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}.photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block}
+.lb{margin-top:44px}.lbg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:16px}
+.lbc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.lbc h4{font:800 22px/1.1 var(--h);text-transform:uppercase;margin:0 0 4px}.lbc p{margin:0 0 12px;font-size:13px;color:var(--dim)}
+.lbc ol{margin:0;padding:0;list-style:none;counter-reset:r}.lbc li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);counter-increment:r}
+.lbc li::before{content:counter(r);width:22px;color:var(--dim);font-weight:700}.lbc li span{flex:1}.lbc li b{font:900 22px/1 var(--h)}
+.potm{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.potm .ph{aspect-ratio:4/5;border-radius:20px;background:radial-gradient(90% 80% at 100% 0%,rgba(180,0,1,.7),transparent 70%),var(--card);background-size:cover;background-position:center 20%;border:1px solid var(--line);display:grid;place-items:center;font:900 120px/1 var(--h);color:rgba(251,249,249,.2)}
+.potm .k{color:#ff3b3c;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:14px}
+.potm h2{font:900 clamp(56px,9vw,120px)/.9 var(--h);text-transform:uppercase;margin:8px 0 14px}
+.potm p{font-size:18px;max-width:46ch;margin:0}
+.past{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.past span{padding:6px 12px;border-radius:99px;background:rgba(251,249,249,.08);font-size:14px}.past b{color:var(--dim);font-weight:600;margin-right:6px}
+.ig{display:grid;grid-auto-flow:column;grid-auto-columns:min(78vw,300px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;-webkit-overflow-scrolling:touch}
+.ig a{scroll-snap-align:start;display:block;color:inherit;text-decoration:none}
+.ig img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block}.ig span{display:block;font-size:14px;color:var(--dim);margin-top:8px}
+@media(max-width:600px){.pf{grid-template-columns:120px minmax(0,1fr);gap:14px}.pf .ph{font-size:54px}.potm{grid-template-columns:1fr}.potm .ph{max-width:320px}.kv{grid-template-columns:1fr;gap:2px}.kv dd{margin-bottom:10px}.log li{grid-template-columns:54px minmax(0,1fr) auto}}
+.splogo{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:20px}
+
+/* FEATURES2: preview, badges, compare, season story, graphics, phone tidy-up */
+.preview{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:6px;text-align:left}
+.preview>div{background:rgba(4,2,3,.28);border-radius:14px;padding:14px 16px}
+.preview small{display:block;font-size:13px;opacity:.8;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.preview b{font:800 24px/1.1 var(--h);text-transform:uppercase}.preview span{display:block;font-size:14px;margin-top:2px}
+.preview a.btn{background:var(--ink);color:var(--red);min-height:44px;margin-top:8px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.badges span{font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(180,0,1,.35);border:1px solid rgba(255,59,60,.5)}
+.cmp{margin-top:44px}.cmp .pick{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:14px 0}
+.cmp select{width:100%;min-height:48px;border-radius:12px;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:0 12px;font:600 16px var(--b)}
+.cmp .v{font:900 28px/1 var(--h);color:var(--dim)}
+.cmp table{width:100%;border-collapse:collapse}.cmp td{padding:10px 6px;border-top:1px solid var(--line);text-align:center;font:900 26px/1 var(--h)}
+.cmp td:nth-child(2){font:600 14px var(--b);color:var(--dim);text-transform:none}.cmp td.win{color:#ff3b3c}
+.story{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,40px)}
+.story svg{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.ha{display:grid;gap:12px}.ha>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.ha h4{font:800 20px/1 var(--h);text-transform:uppercase;margin:0 0 8px}.ha p{margin:0;color:var(--dim)}.ha b{color:var(--ink)}
+.clip>li:nth-child(n+6){display:none}
+.showall{margin-top:14px;min-height:44px;padding:0 20px;border-radius:99px;background:transparent;color:var(--ink);border:1.5px solid rgba(251,249,249,.5);font:700 15px var(--b);cursor:pointer}
+.gfx img{width:100%;max-width:420px;display:block;border-radius:12px;margin:12px 0}
+.mbtn{display:none}
+@media(max-width:700px){
+  .story{grid-template-columns:1fr}
+  .mbtn{display:inline-flex;align-items:center;gap:8px;margin-left:auto;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 15px var(--b);cursor:pointer}
+  nav .scroll{display:none;position:absolute;left:0;right:0;top:100%;background:rgba(4,2,3,.97);border-bottom:1px solid var(--line);padding:10px max(5vw,16px) 16px;grid-template-columns:1fr 1fr;gap:4px;margin:0}
+  nav.open .scroll{display:grid}
+  nav .scroll a{font-size:17px;padding:12px}
+}
+</style>
+<meta name="description" content="Fixtures, results, league table, squad and stats for Cheat Daze Football Club.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Cheat Daze FC">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#040203">
+<meta property="og:title" content="Cheat Daze FC">
+<meta property="og:description" content="Fixtures, results, league table, squad and stats for Cheat Daze Football Club.">
+<meta property="og:url" content="https://www.cheatdazefc.com/">
+<meta property="og:image" content="https://www.cheatdazefc.com/icon-512.png">
+</head>
+<body>
+
+<nav aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="crest.png" alt="Cheat Daze FC crest"><span>Cheat Daze FC</span></a>
+    <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="navlinks">Menu</button>
+    <div class="scroll" id="navlinks">
+      <a href="#availability" id="av-link" hidden>Availability</a><a href="#attendance" id="at-link" hidden>Attendance</a><a href="#fixtures">Fixtures</a><a href="#results">Results</a><a href="#table">Table</a><a href="#stats">Stats</a><a href="#squad">Squad</a><a href="#kits">Kits</a><a href="#watch">Video</a><a href="#staff">Staff</a><a href="#sponsors">Sponsors</a><a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>A new chapter has begun</h1>
+      <p class="lede">Built around culture, identity and attitude. Combining the modern world with a sport that resonates with millions across the world, Cheat Daze FC represents a new generation of football: competitive on the pitch, distinctive off it.</p>
+      <div class="btns"><a class="btn" href="#fixtures">See fixtures</a><a class="btn o" href="#story">Our story</a></div>
+    </div>
+    <img class="crestbig" src="crest.png" alt="The round Cheat Daze Football Club crest with the interlocked CD monogram">
+  </div>
+</header>
+
+<section class="band red" aria-label="Next match">
+  <div class="wrap next" id="next"></div>
+</section>
+
+<section class="band glow" id="potm" hidden>
+  <div class="wrap">
+    <div class="potm" id="potm-main"></div>
+    <div class="past" id="potm-past"></div>
+  </div>
+</section>
+
+<section class="band" id="availability" hidden>
+  <div class="wrap">
+    <a class="home-link" href="#top">Back to homepage</a>
+    <div class="head"><h2>Availability</h2><p>Only you and Editors can see this section</p></div>
+    <p>Pick a session, then tap In or Out for each player. Tap again to clear.</p>
+    <p class="tag" id="av-state" role="status">Loading answers…</p>
+    <div class="av-pick" id="av-pick"></div>
+    <div id="av-detail"></div>
+    <p id="av-msg" role="status"></p>
+  </div>
+</section>
+
+<section class="band" id="attendance" hidden>
+  <div class="wrap">
+    <a class="home-link" href="#top">Back to homepage</a>
+    <div class="head"><h2>Training attendance</h2><p>Only you and Editors can see this section</p></div>
+    <p>Pick a Wednesday, then tap each player who turned up. A session counts towards the season once at least one player is ticked. Sessions called off never count.</p>
+    <p class="tag" id="at-state" role="status">Loading the register…</p>
+    <div class="av-pick" id="at-pick"></div>
+    <div id="at-detail"></div>
+    <p id="at-msg" role="status"></p>
+  </div>
+</section>
+
+<section class="band glow" id="fixtures">
+  <div class="wrap">
+    <div class="head"><h2>Fixtures</h2><p id="season"></p></div>
+    <ul class="list" id="fx"></ul>
+  </div>
+</section>
+
+<section class="band" id="results">
+  <div class="wrap">
+    <div class="head"><h2>Results</h2><div class="form" id="form" aria-label="Form guide, oldest to newest"></div></div>
+    <ul class="list" id="rs"></ul>
+    <p class="sample" id="updated"></p>
+  </div>
+</section>
+
+<section class="band" id="table">
+  <div class="wrap">
+    <div class="head"><h2>League table</h2><p id="league"></p></div>
+    <div class="scroll"><table id="tbl"></table></div>
+    <p class="sample" id="tblnote"></p>
+  </div>
+</section>
+
+<section class="band glow" id="journey" hidden>
+  <div class="wrap">
+    <div class="head"><h2>Season story</h2><p>League games only</p></div>
+    <div class="story"><div><h3 style="margin-bottom:12px">Points after each game</h3><div id="ptsChart"></div></div><div class="ha" id="ha"></div></div>
+  </div>
+</section>
+
+<section class="band glow" id="stats">
+  <div class="wrap">
+    <div class="head"><h2>Season stats</h2><p>League and cup matches only, friendlies not included</p></div>
+    <div class="figs" id="figs"></div>
+    <div class="two" id="pstats">
+      <div id="gbox"><h3 style="margin-bottom:18px">Top scorers</h3><div class="bars" id="goals"></div></div>
+      <div id="abox"><h3 style="margin-bottom:18px">Most assists</h3><div class="bars" id="assists"></div></div>
+    </div>
+    <p class="sample" id="statnote"></p>
+    <div class="lb" id="leaderboards" hidden><h3>Leaderboards</h3><div class="lbg" id="lbg"></div></div>
+    <div class="cmp" id="compare" hidden><h3>Compare players</h3><div class="pick"><select id="cmpA" aria-label="First player"></select><span class="v">V</span><select id="cmpB" aria-label="Second player"></select></div><table id="cmpT"></table><p class="sample">League and cup matches only.</p></div>
+    <div id="best-attendance" style="margin-top:36px" hidden><h3 style="margin-bottom:18px">Best training attendance</h3><div class="bars" id="best-att-bars"></div><p class="sample" id="best-att-note"></p></div>
+  </div>
+</section>
+
+<section class="band" id="squad">
+  <div class="wrap">
+    <div class="head"><h2>First team squad</h2><p>Season 2026/27</p></div>
+    <div id="sq"></div>
+  </div>
+</section>
+
+<section class="band glow" id="kits">
+  <div class="wrap">
+    <div class="head"><h2>The kits</h2><p>Kit by Farelley · Shirt sponsor: Cheat Daze</p></div>
+    <div class="kits">
+      <figure class="kit" style="margin:0"><img src="kit-home.jpg" alt="Red home shirt with CHEAT DAZE across the front, white shorts"><div><h3>Home</h3><p>Deep bright red shirt, white shorts</p></div></figure>
+      <figure class="kit" style="margin:0"><img src="kit-away.jpg" alt="White away shirt with maroon trim and CHEAT DAZE across the front"><div><h3>Away</h3><p>Coconut white with maroon trim</p></div></figure>
+      <figure class="kit gk" style="margin:0"><img src="kit-gk.jpg" alt="Green goalkeeper shirt and shorts with CHEAT DAZE across the front"><div><h3>Goalkeeper</h3><p>Green with white panels</p></div></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="story">
+  <div class="wrap two" style="align-items:center">
+    <div>
+      <h2>From dessert bar to the pitch</h2>
+    </div>
+    <div>
+      <p>With a sharp visual identity that ties closely with the Cheat Daze brand, CDFC is designed to stand out in the industry, just as its predecessor did in the dessert industry.</p>
+      <p>The club carries the Cheat Daze name on its crest and across the front of every shirt, in the same deep red, maroon, white and black that the dessert bar made its own.</p>
+      <p><span class="tag" id="est"></span></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="watch">
+  <div class="wrap">
+    <div class="head"><h2>Latest video</h2><p><a href="https://www.youtube.com/@CHEATDAZEFC" target="_blank" rel="noopener">More on our YouTube channel</a></p></div>
+    <a class="vid" id="vid" target="_blank" rel="noopener"></a>
+  </div>
+</section>
+
+<section class="band" id="instagram" hidden>
+  <div class="wrap">
+    <div class="head"><h2>On Instagram</h2><p><a href="https://www.instagram.com/cheatdazefc/" target="_blank" rel="noopener">Follow @cheatdazefc</a></p></div>
+    <div class="ig" id="ig"></div>
+  </div>
+</section>
+
+<section class="band glow" id="staff">
+  <div class="wrap">
+    <div class="head"><h2>Club staff</h2><p>The people behind the team</p></div>
+    <div class="staff" id="stf"></div>
+  </div>
+</section>
+
+<section class="band" id="sponsors">
+  <div class="wrap">
+    <div class="head"><h2>Sponsors and partners</h2></div>
+    <div class="main-sp">
+      <img class="splogo" src="sponsor-cheatdaze.jpg" alt="CHEAT DAZE logo">
+      <div>
+        <h3>Cheat Daze Dessert Bar</h3><p class="more" style="margin:4px 0 0">Principal shirt partner</p>
+        <p style="margin-top:10px">The club grew out of the Cheat Daze dessert brand, whose name sits across the front of the home, away and goalkeeper shirts.</p>
+        <a class="btn o" href="https://cheatdazedesserts.com">cheatdazedesserts.com</a>
+      </div>
+    </div>
+    <h3 style="margin-bottom:14px">Partnership opportunities</h3>
+    <div class="slots" id="slots"></div>
+  </div>
+</section>
+
+<section class="band red" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Get in touch</h2>
+      <p style="margin-top:16px">For playing trials, sponsorship, match bookings or press, email the club or message us on Instagram.</p>
+    </div>
+    <dl class="rows" id="ct" style="margin:0"></dl>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <img src="crest.png" alt="">
+    <span>Cheat Daze Football Club</span>
+    <span>Fixtures and results from FA Full-Time. Squad, staff and contact details from the club.</span>
+  </div>
+</footer>
+
+<dialog class="pop" id="pop" aria-label="Details"><button class="x" id="pop-x" aria-label="Close">×</button><div class="in" id="pop-in"></div></dialog>
+<script>
+{
+/* ============================================================
+   CLUB DATA: edit this block to update the site.
+   Matches are copied from the club's FA Full-Time page.
+   ============================================================ */
+const CLUB = {
+  name: "Cheat Daze FC",
+  founded: "2026",                 // the deck shows both 2026 and 2024; first matches were Aug 2026
+  league: "Lancashire & Cheshire AFL Premier Division",
+  season: "2026/27",
+  ground: "Astley Sports Village",
+  updated: "25 Dec 2026"
+};
+
+// Competition codes as FA Full-Time shows them
+const COMPS = { PD: "League", CC: "Cup", Fr: "Friendly" };
+
+// Played: code, date, kick-off, home team, home goals, away goals, away team, note, our scorers (optional)
+// Results: code, date, ko, home, home goals, away goals, away, note, scorers, assists,
+//   line-up, player of the match, yellow cards, red cards, YouTube video link (all optional)
+// scorers/assists as "Name 2, Name" (no number = 1), from the Sheet's Fixtures & results tab
+const RESULTS = [
+  ["Fr","2026-08-08","14:30","Cheat Daze FC",4,0,"Chadderton Cott","","",""],
+  ["Fr","2026-08-15","14:30","Cheat Daze FC",3,2,"Didsbury FC","","",""],
+  ["Fr","2026-08-22","14:30","Cheat Daze FC",1,0,"Bollington United","","",""],
+  ["CC","2026-09-05","14:30","Cheat Daze FC",4,1,"Stretford Paddock FC First Team","HT 2-0","Muhamed Jatta 3, Mustafa Al-Rubaiai","Abdul Nassrat 2, Muhamed Jatta, Mustafa Al-Rubaiai"],
+  ["PD","2026-09-19","14:30","Cheat Daze FC",1,0,"Manchester South End","","Billal Ahmed","Aidan Molloy"],
+  ["CC","2026-10-03","14:30","Abbey Hey FC Reserves",2,3,"Cheat Daze FC","HT 1-2","Aidan Molloy 3","Muhamed Jatta 2, Abdul Nassrat"],
+  ["PD","2026-10-10","15:00","AFC Stockport",4,2,"Cheat Daze FC","","Ibrahim Al Khaddar, Aidan Molloy","Abdul Nassrat"],
+  ["CC","2026-10-17","14:30","IFG Macclesfield Shadow Youth",3,3,"Cheat Daze FC","Pens 3-2, HT 0-2","Muhamed Jatta, Mustafa Al-Rubaiai, Mounib Eshebli","Muhamed Jatta, Sohaib Tantouch"],
+  ["PD","2026-10-31","14:30","Cheat Daze FC",8,3,"Oldham Hulmeians","","Muhamed Jatta 4, Micheal Ezeji, Mounib Eshebli 2, Billal Ahmed","Mustafa Al-Rubaiai 3, Billal Ahmed 3, Jubril Ajet, Muhamed Jatta"],
+  ["PD","2026-11-07","14:00","Bedians AFC",6,0,"Cheat Daze FC","","",""],
+  ["PD","2026-11-14","14:30","Cheat Daze FC",1,1,"AFC Stockport","","Usamah Rameh",""],
+  ["PD","2026-11-21","14:30","Cheat Daze FC",2,3,"AFC Oldham","","Muhamed Jatta, Nomaan Farooq","Usamah Rameh"],
+  ["PD","2026-11-28","14:30","AR Elite",1,3,"Cheat Daze FC","","Muhamed Jatta, Ibrahim Najeh, Abdul Nassrat","Daanish Ejaz, Sayef Ahmed"],
+  ["PD","2026-12-05","13:30","Bollington United",2,1,"Cheat Daze FC","HT 1-0","Ibrahim Najeh","Muhamed Jatta"],
+  ["PD","2026-12-19","14:00","Manchester South End",2,2,"Cheat Daze FC","","Ibrahim Najeh, Abdul Nassrat","Abdul Nassrat, Abdulkader Benaida"]
+];
+
+// Coming up: code, date, kick-off, home team, away team, venue
+const FIXTURES = [
+  ["PD","2027-01-09","14:30","Cheat Daze FC","Wythenshawe Wanderers","Astley Sports Village"],
+  ["PD","2027-01-16","14:00","Winton Wanderers","Cheat Daze FC","Brookhouse Playing Fields Pitch 1 Grass"],
+  ["PD","2027-01-30","14:00","Chadderton Cott","Cheat Daze FC","Failsworth Soccer Centre"],
+  ["PD","2027-02-13","14:30","Cheat Daze FC","AR Elite","Astley Sports Village"],
+  ["PD","2027-02-20","14:30","Cheat Daze FC","AFC Urmston Meadowside Redstar","Astley Sports Village"],
+  ["PD","2027-03-06","14:30","Cheat Daze FC","Bedians AFC","Astley Sports Village"],
+  ["PD","2027-03-13","14:30","Cheat Daze FC","Manchester Rose","Astley Sports Village"],
+  ["PD","2027-03-20","13:15","AFC Oldham","Cheat Daze FC","Hathershaw College"],
+  ["PD","2027-03-27","14:00","Oldham Hulmeians","Cheat Daze FC","Hopwood Hall College Sports Arena Grass Pitch"],
+  ["PD","2027-04-03","14:30","Cheat Daze FC","Chadderton Cott","Astley Sports Village"],
+  ["PD","2027-04-10","14:30","Cheat Daze FC","Winton Wanderers","Astley Sports Village"],
+  ["PD","2027-04-17","13:30","Manchester Rose","Cheat Daze FC","University of Salford (David Lewis Playing Fields)"],
+  ["PD","2027-04-24","14:00","AFC Urmston Meadowside Redstar","Cheat Daze FC","Woodsend PF"],
+  ["PD","2027-05-01","14:30","Cheat Daze FC","Bollington United","Astley Sports Village"],
+  ["PD","2027-05-08","14:00","Wythenshawe Wanderers","Cheat Daze FC","William Scholes Playing Fields Main Pitch Grass"]
+];
+
+// League table as FA Full-Time shows it, top team first: team, P, W, D, L, GD, Pts, note
+// Leave empty to show only our own league record, worked out from RESULTS.
+const TABLE = [
+  ["Manchester South End",13,7,3,3,18,24,""],
+  ["AFC Oldham",12,8,0,4,-1,24,""],
+  ["Chadderton Cott",13,7,2,4,1,23,""],
+  ["AFC Stockport",12,6,4,2,20,22,""],
+  ["Bedians AFC",11,6,2,3,20,20,""],
+  ["Oldham Hulmeians",11,5,3,3,3,18,""],
+  ["Wythenshawe Wanderers",9,4,3,2,13,15,""],
+  ["AFC Urmston Meadowside Redstar",11,5,0,6,10,15,""],
+  ["Manchester Rose",13,4,1,8,-10,13,""],
+  ["AR Elite",11,4,1,6,1,12,"*"],
+  ["Cheat Daze FC",9,3,2,4,-2,11,""],
+  ["Bollington United",10,3,1,6,-8,10,""],
+  ["Winton Wanderers",13,1,0,12,-65,3,""]
+];
+
+// Squad: shirt number, name, position, photo file (optional)
+const SQUAD = [
+  [1,"Hamzah Berardi","Goalkeeper","player-1.jpg"],
+  [2,"Ibrahim Al Khaddar","Defender","player-2.jpg"],
+  [3,"Lamin Jassey","Defender","player-3.jpg"],
+  [4,"Daanish Ejaz","Defender","player-4.jpg"],
+  [5,"Sohaib Tantouch","Defender","player-5.jpg"],
+  [6,"Jubril Ajet","Midfielder","player-6.jpg"],
+  [7,"Mounib Eshebli","Forward","player-7.jpg"],
+  [8,"Sayef Ahmed","Midfielder","player-8.jpg"],
+  [9,"Usamah Rameh","Forward","player-9.jpg"],
+  [10,"Abdul Nassrat","Midfielder","player-10.jpg"],
+  [11,"Ibrahim Najeh","Forward","player-11.jpg"],
+  [12,"Nomaan Farooq","Defender","player-12.jpg"],
+  [13,"Hamzah Basra","Defender","player-13.jpg"],
+  [14,"Hammad Malik","Midfielder","player-14.jpg"],
+  [15,"Abdulkader Benaida","Forward","player-15.jpg"],
+  [16,"Paul Earlam","Midfielder","player-16.jpg"],
+  [17,"Zak Mahdi","Defender","player-17.jpg"],
+  [18,"Mansour Aldhufairi","Forward","player-18.jpg"],
+  [19,"Shahzad Hussain","Midfielder","player-19.jpg"],
+  [20,"Adel Beldi","Forward","player-20.jpg"],
+  [21,"Isaac Everson","Goalkeeper"],
+  [22,"Papa","Forward","player-22.jpg"],
+  [23,"Rahat Ahmed","Forward","player-23.jpg"],
+  [24,"Bakari Mohamoud","Midfielder","player-24.jpg"]
+];
+
+// Player stats: name (as on the squad list), goals, assists. Leave empty to hide the charts.
+const STATS = [];
+
+// Staff: role, name ("" shows as to be confirmed)
+const STAFF = [
+  ["Chairman","Muhammad Abdullah"],["First team manager","Sam Sesay"],["Coach","Josh Whittaker"]
+];
+
+// Sponsorship slots still open
+const SLOTS = [
+  ["Sleeve partner","Shirt sleeve, all kits"],["Training wear partner","Training tops and warm-ups"]
+];
+
+// Contact details ("" shows as to be added)
+// Contact: label, text shown, link (optional)
+const CONTACT = [
+  ["Email","cheatdazefc@gmail.com","mailto:cheatdazefc@gmail.com"],
+  ["Instagram","@cheatdazefc","https://www.instagram.com/cheatdazefc/"],
+  ["YouTube","@CHEATDAZEFC","https://www.youtube.com/@CHEATDAZEFC"],
+  ["Home ground","Astley Sports Village, Yew Tree Lane, Dukinfield SK16 5BL",""]
+];
+// Latest YouTube video: id, title, upload date, thumbnail file (refresh in the Sunday update)
+const VIDEO = ["4r7V5v6XbC0","WE PLAYED THE BEST 5s TEAM IN MANCHESTER!","2026-12-23","yt-latest.jpg"];
+// Other spellings used in the Sheet, mapped to the Squad name
+const ALIASES = { "Sam Rameh": "Usamah Rameh", "Abdual Nassrat": "Abdul Nassrat", "Ibrahim Alkhaddar": "Ibrahim Al Khaddar", "Noman Farooq": "Nomaan Farooq", "Ibrahim Nejeh": "Ibrahim Najeh", "Bilal Ahmed": "Billal Ahmed", "Adel": "Adel Beldi", "AbdelKader Benaida": "Abdulkader Benaida" };
+// Player of the Month, oldest first (newest is featured): month, player, reason
+const POTM_MONTH = [];
+// Match photos: match date -> photo files beside index.html
+const MATCH_PHOTOS = {};
+// Instagram strip: photo file, post link, caption
+const INSTAGRAM = [];
+/* ============================ end of club data ============================ */
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+const day = d => { const [y,m,dd] = d.split("-").map(Number); return new Date(y, m-1, dd); };
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const WD = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const dateCell = d => { const x = day(d); return `<div class="date"><b>${x.getDate()}</b>${MON[x.getMonth()]}</div>`; };
+const US = CLUB.name;
+
+// a result from our point of view
+const view = r => { const home = r[3] === US; const f = home ? r[4] : r[5], a = home ? r[5] : r[4];
+  let o = f > a ? "W" : f < a ? "L" : "D";
+  const pens = /Pens (\d+)-(\d+)/.exec(r[7]);
+  if (o === "D" && pens) { const pf = home ? +pens[1] : +pens[2], pa = home ? +pens[2] : +pens[1]; o = pf > pa ? "W" : "L"; }
+  return { comp: r[0], date: r[1], ko: r[2], opp: home ? r[6] : r[3], home, f, a, o, note: r[7], goals: r[8] || "", assists: r[9] || "", drawn: f === a }; };
+const played = RESULTS.map(view);
+const league = played.filter(m => m.comp === "PD");
+
+$("season").textContent = `${CLUB.league} · ${CLUB.season}`;
+$("league").textContent = `${CLUB.league} · ${CLUB.season}`;
+$("est").textContent = `Est. ${CLUB.founded}`;
+$("updated").textContent = `From the club's FA Full-Time page, last updated ${CLUB.updated}. League is the Premier Division, Cup is the CC competition.`;
+
+// next match
+const now = new Date();
+const kick = f => { const x = day(f[1]); const [h,m] = f[2].split(":").map(Number); x.setHours(h, m); return x; };
+const upcoming = FIXTURES.filter(f => kick(f).getTime() + 2*36e5 > now.getTime());
+const nx = upcoming[0];
+if (nx) {
+  const k = kick(nx);
+  $("next").innerHTML = `
+    <div class="team">${esc(nx[3])}</div>
+    <div class="vs">V</div>
+    <div class="team">${esc(nx[4])}</div>
+    <div class="meta"><span>Next match · ${esc(COMPS[nx[0]] || nx[0])}</span><span>${WD[k.getDay()]} ${k.getDate()} ${MON[k.getMonth()]} ${k.getFullYear()}</span><span>Kick-off ${esc(nx[2])}</span><span>${esc(nx[5])}</span></div>
+    <div class="count" id="cd"></div>`;
+  const tick = () => {
+    let s = Math.max(0, (k - new Date()) / 1000);
+    const d = Math.floor(s/86400); s -= d*86400; const h = Math.floor(s/3600); s -= h*3600; const m = Math.floor(s/60);
+    $("cd").innerHTML = [[d,"days"],[h,"hours"],[m,"minutes"]].map(([v,l]) => `<div><b>${v}</b><small>${l}</small></div>`).join("");
+  };
+  tick(); setInterval(tick, 30000);
+} else {
+  $("next").innerHTML = `<div class="meta">Next fixture to be announced</div>`;
+}
+
+$("fx").innerHTML = upcoming.map(f => { const home = f[3] === US; return `<li>${dateCell(f[1])}<div class="opp">${esc(home ? f[4] : f[3])} <small>${home ? "Home" : "Away"} · ${esc(COMPS[f[0]] || f[0])} · ${esc(f[5])}</small></div><div class="ko">${esc(f[2])}</div></li>`; }).join("")
+  || `<li><div></div><div class="opp">No upcoming fixtures</div><div></div></li>`;
+
+$("rs").innerHTML = [...played].reverse().map(m => `<li>${dateCell(m.date)}<div class="opp">${esc(m.opp)} <small>${m.home ? "Home" : "Away"} · ${esc(COMPS[m.comp] || m.comp)}${m.note ? " · " + esc(m.note) : ""}${m.goals ? `<br>Goals: ${esc(m.goals)}` : ""}${m.assists ? `<br>Assists: ${esc(m.assists)}` : ""}</small></div><div class="score">${m.f}–${m.a} <span class="res ${m.drawn ? "D" : m.o}">${m.drawn ? "D" : m.o}</span></div></li>`).join("");
+$("form").innerHTML = played.slice(-5).map(m => { const o = m.drawn ? "D" : m.o; return `<span class="res ${o}" title="${esc(m.opp)} ${m.f}–${m.a}">${o}</span>`; }).join("");
+
+// table
+const rec = ms => ({ p: ms.length, w: ms.filter(m => m.f > m.a).length, d: ms.filter(m => m.f === m.a).length, l: ms.filter(m => m.f < m.a).length,
+  gf: ms.reduce((s,m) => s + m.f, 0), ga: ms.reduce((s,m) => s + m.a, 0) });
+const L = rec(league); L.pts = L.w*3 + L.d; L.t = US;
+L.gd = L.gf - L.ga;
+let rows = TABLE.map(t => ({ t: t[0], p: t[1], w: t[2], d: t[3], l: t[4], gd: t[5], pts: t[6], note: t[7] }));
+const hasTable = rows.length > 0;
+if (!hasTable) rows = [L];
+$("tbl").innerHTML = `<thead><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr></thead><tbody>` +
+  rows.map((r,i) => `<tr class="${r.t===US?"us":""}"><td class="pos">${hasTable ? i+1 : "–"}</td><td>${esc(r.t)}</td><td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.gd>0?"+":""}${r.gd}</td><td>${r.pts}${r.note ? "*" : ""}</td></tr>`).join("") + `</tbody>`;
+$("tblnote").textContent = hasTable ? `Table from FA Full-Time, last updated ${CLUB.updated}.${rows.some(r => r.note) ? " * Points adjustment made by the league." : ""}` : `Our league record so far, worked out from the results above. The full table goes here once it's added.`;
+
+// stats
+const ord = n => n + (["th","st","nd","rd"][(n%100-20)%10] || ["th","st","nd","rd"][n%100] || "th");
+const comp = played.filter(m => m.comp !== "Fr");
+const A = rec(comp);
+const wins = comp.filter(m => m.o === "W" && !m.drawn).length;
+const cs = comp.filter(m => m.a === 0).length;
+$("figs").innerHTML = [...(hasTable ? [[ord(rows.findIndex(r => r.t === US) + 1),"in the Premier Division",1]] : []),[L.pts,"league points",1],[A.p,"matches played"],[wins,"wins"],[A.gf,"goals scored"],[A.ga,"goals conceded"]]
+  .map(([v,l,r]) => `<div><b class="${r?"r":""}">${v}</b><span>${l}</span></div>`).join("");
+const bars = (i, el) => { const top = STATS.filter(p => p[i] > 0).sort((a,b) => b[i] - a[i] || a[0].localeCompare(b[0])); const mx = top[0]?.[i] || 1;
+  $(el).innerHTML = top.map(p => `<div class="bar"><span class="n">${esc(p[0])}</span><span class="t"><i style="width:${p[i]/mx*100}%"></i></span><b>${p[i]}</b></div>`).join(""); };
+// Totals worked out from each match's scorers and assists
+const tally = {};
+const addUp = (str, i) => str.split(",").map(x => x.trim()).filter(Boolean).forEach(x => {
+  const m = x.match(/^(.*?)\s+(\d+)$/); const name = (m ? m[1] : x).trim(), n = m ? +m[2] : 1;
+  (tally[name] ||= [name, 0, 0])[i] += n; });
+RESULTS.filter(r => r[0] !== "Fr").forEach(r => { addUp(r[8] || "", 1); addUp(r[9] || "", 2); });
+const ALL = STATS.length ? STATS : Object.values(tally);
+const hasG = ALL.some(p => p[1] > 0), hasA = ALL.some(p => p[2] > 0);
+STATS.splice(0, STATS.length, ...ALL);
+if (hasG) bars(1,"goals"); if (hasA) bars(2,"assists");
+$("gbox").hidden = !hasG; $("abox").hidden = !hasA; $("pstats").hidden = !hasG && !hasA;
+$("pstats").classList.toggle("one", hasG !== hasA);
+$("statnote").textContent = hasG || hasA ? (hasA ? "Goals and assists in league and cup matches, from the club's match records." : "Goals in league and cup matches, from the club's match records. Assists will appear here once the club adds them.") : "Top scorers and assists will appear here once the club adds them.";
+
+// latest video
+if (VIDEO && VIDEO[0]) { const v = $("vid"); v.href = "https://www.youtube.com/watch?v=" + VIDEO[0];
+  v.innerHTML = `<div class="th" style="background-image:url('${VIDEO[3]}')" role="img" aria-label="Video thumbnail"></div><div><small>New on YouTube · ${new Date(VIDEO[2]+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}</small><h3>${esc(VIDEO[1])}</h3><span class="go">Watch on YouTube</span></div>`; }
+else $("watch").hidden = true;
+
+// squad
+$("sq").innerHTML = ["Goalkeeper","Defender","Midfielder","Forward"].map(pos =>
+  `<div class="pg"><h3>${pos}s</h3><div class="grid">${SQUAD.filter(p => p[2]===pos).sort((a,b)=>a[0]-b[0]).map(p => { const w = p[1].trim().split(/\s+/), ln = w.pop(), fn = w.join(" ");
+    return `<div class="pl${p[3] ? " ph" : ""}"${p[3] ? ` style="background-image:linear-gradient(180deg,transparent 35%,rgba(4,2,3,.92) 85%),url('${esc(p[3])}')"` : ""}><span class="no">${p[0]}</span><span class="fn">${esc(fn) || "&nbsp;"}</span><span class="ln">${esc(ln)}</span><span class="ps">#${p[0]} · ${pos}</span></div>`; }).join("")}</div></div>`).join("");
+
+
+/* FEATURES: profiles, leaderboards, POTM, match pages, Instagram */
+(() => {
+  const N = x => { const t = String(x || "").trim().replace(/\s+/g, " "); return ALIASES[t] || t; };
+  const key = x => N(x).toLowerCase();
+  const names = str => String(str || "").split(",").map(x => x.trim()).filter(Boolean).map(x => { const m = x.match(/^(.*?)\s+(\d+)$/); return [N(m ? m[1] : x), m ? +m[2] : 1]; });
+  const fmt = d => day(d).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  const M = RESULTS.map((r, i) => ({ ...played[i], r, lineup: names(r[10]).map(x => x[0]), potm: names(r[11]).map(x => x[0]), yel: names(r[12]), red: names(r[13]), video: r[14] || "", photos: MATCH_PHOTOS[r[1]] || [] }));
+  const C = M.filter(m => m.comp !== "Fr");
+  const has = { lineup: C.some(m => m.lineup.length), potm: C.some(m => m.potm.length), cards: C.some(m => m.yel.length || m.red.length) };
+  const sq = Object.fromEntries(SQUAD.map(p => [key(p[1]), p]));
+  const pop = $("pop"), popIn = $("pop-in");
+  const open = (html, hash) => { popIn.innerHTML = html; if (!pop.open) pop.showModal(); pop.scrollTop = 0; if (hash) history.replaceState(null, "", "#" + hash); };
+  pop.addEventListener("close", () => { if (/^#(match|player)-/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); });
+  $("pop-x").onclick = () => pop.close();
+  pop.addEventListener("click", e => { if (e.target === pop) pop.close(); });
+  const tap = (el, fn) => { el.classList.add("tap"); el.tabIndex = 0; el.setAttribute("role", "button"); el.onclick = fn; el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } }; };
+  const sum = (list, k) => list.filter(([n]) => key(n) === k).reduce((s, [, c]) => s + c, 0);
+  const res = m => m.drawn ? "D" : m.o;
+
+  // match pages
+  const matchHtml = m => {
+    const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : "";
+    const list = l => l.map(([n, c]) => esc(n) + (c > 1 ? " " + c : "")).join(", ");
+    return `<p class="sub">${m.home ? "Home" : "Away"} · ${esc(COMPS[m.comp] || m.comp)} · ${fmt(m.date)}${m.ko ? " · " + esc(m.ko) : ""}</p>
+      <h2>${m.home ? `${esc(US)} v ${esc(m.opp)}` : `${esc(m.opp)} v ${esc(US)}`}</h2>
+      <div class="mscore">${m.home ? `${m.f}–${m.a}` : `${m.a}–${m.f}`} <span class="res ${res(m)}">${res(m)}</span></div>
+      ${m.note ? `<p class="sub">${esc(m.note)}</p>` : ""}
+      <dl class="kv" style="margin-top:18px">${row("Goals", m.goals ? list(names(m.goals)) : m.f === 0 ? "None" : "")}${row("Assists", list(names(m.assists)))}${row("Player of the Match", m.potm.map(esc).join(", "))}${row("Line-up", m.lineup.map(esc).join(", "))}${row("Yellow cards", list(m.yel))}${row("Red cards", list(m.red))}</dl>
+      ${m.comp === "Fr" ? `<p class="sample">Friendly: doesn't count in the season stats.</p>` : ""}
+      ${m.photos.length ? `<h4>Photos</h4><div class="photos">${m.photos.map(f => `<img src="${esc(f)}" alt="Match photo" loading="lazy">`).join("")}</div>` : ""}
+      ${m.video ? `<p style="margin-top:22px"><a class="btn" href="${esc(m.video)}" target="_blank" rel="noopener">Watch on YouTube</a></p>` : ""}`;
+  };
+  const openMatch = m => open(matchHtml(m), "match-" + m.date);
+  const lis = [...$("rs").children]; [...M].reverse().forEach((m, i) => { if (lis[i]) { tap(lis[i], () => openMatch(m)); lis[i].setAttribute("aria-label", `Match details: ${m.opp}`); } });
+
+  // player profiles
+  const stats = p => { const k = key(p[1]);
+    const g = C.reduce((s, m) => s + sum(names(m.goals), k), 0), a = C.reduce((s, m) => s + sum(names(m.assists), k), 0);
+    return { k, g, a, apps: C.filter(m => m.lineup.some(n => key(n) === k)).length, potm: C.filter(m => m.potm.some(n => key(n) === k)).length,
+      y: C.reduce((s, m) => s + sum(m.yel, k), 0), rd: C.reduce((s, m) => s + sum(m.red, k), 0), month: POTM_MONTH.filter(x => key(x[1]) === k).map(x => x[0]) }; };
+  const profile = p => { const s = stats(p), pos = p[2];
+    const tiles = [["Goals", s.g], ["Assists", s.a], has.lineup && ["Appearances", s.apps], has.potm && ["Player of the Match", s.potm], has.cards && ["Yellow cards", s.y], has.cards && ["Red cards", s.rd]].filter(Boolean);
+    const log = M.filter(m => names(m.goals).some(([n]) => key(n) === s.k) || names(m.assists).some(([n]) => key(n) === s.k) || m.lineup.some(n => key(n) === s.k) || m.potm.some(n => key(n) === s.k)).reverse();
+    const what = m => [[sum(names(m.goals), s.k), "goal"], [sum(names(m.assists), s.k), "assist"]].filter(([c]) => c).map(([c, w]) => `${c} ${w}${c > 1 ? "s" : ""}`).concat(m.potm.some(n => key(n) === s.k) ? ["Player of the Match"] : []).join(" · ") || "Played";
+    return `<div class="pf"><div class="ph"${p[3] ? ` style="background-image:url('${esc(p[3])}');color:transparent"` : ""}>${p[0]}</div><div><p class="sub">#${p[0]} · ${esc(pos)}</p><h2>${esc(p[1])}</h2>${s.month.length ? `<span class="tag">Player of the Month: ${s.month.map(esc).join(", ")}</span>` : ""}</div></div>
+      <div class="tiles">${tiles.map(([l, v]) => `<div><b>${v}</b><span>${l}</span></div>`).join("")}</div>
+      <p class="sample">League and cup matches this season.${has.lineup && has.potm && has.cards ? "" : " Appearances, Player of the Match awards and cards appear once the club starts adding them."}</p>
+      ${log.length ? `<h4>Match by match</h4><ul class="log">${log.map(m => `<li>${dateCell(m.date)}<button data-d="${m.date}">${esc(m.opp)}<br><small>${what(m)}${m.comp === "Fr" ? " · Friendly" : ""}</small></button><span class="res ${res(m)}">${m.f}–${m.a}</span></li>`).join("")}</ul>` : ""}`; };
+  const openPlayer = p => { open(profile(p), "player-" + p[0]); popIn.querySelectorAll(".log button").forEach(b => b.onclick = () => openMatch(M.find(m => m.date === b.dataset.d))); };
+  $("sq").querySelectorAll(".pl").forEach(el => { const no = +(el.querySelector(".ps")?.textContent.match(/#(\d+)/) || [])[1]; const p = SQUAD.find(x => x[0] === no); if (p) { tap(el, () => openPlayer(p)); el.setAttribute("aria-label", `Profile: ${p[1]}`); } });
+
+  // leaderboards
+  const board = (title, note, rows, unit) => rows.length ? `<div class="lbc"><h4>${title}</h4><p>${note}</p><ol>${rows.slice(0, 5).map(([n, v]) => `<li><span>${esc(n)}</span><b>${v}</b></li>`).join("")}</ol></div>` : "";
+  const top = obj => Object.entries(obj).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  const runs = {}, cur = {};
+  C.forEach(m => { const sc = new Set(names(m.goals).map(([n]) => n)); Object.keys(cur).forEach(n => { if (!sc.has(n)) cur[n] = 0; }); sc.forEach(n => { cur[n] = (cur[n] || 0) + 1; runs[n] = Math.max(runs[n] || 0, cur[n]); }); });
+  const potmCount = {}; C.forEach(m => m.potm.forEach(n => potmCount[n] = (potmCount[n] || 0) + 1));
+  const keepers = new Set(SQUAD.filter(p => p[2] === "Goalkeeper").map(p => key(p[1]))), cs = {};
+  C.forEach(m => { if (m.a === 0) m.lineup.filter(n => keepers.has(key(n))).forEach(n => cs[n] = (cs[n] || 0) + 1); });
+  const lb = board("Player of the Match", "Most awards, league and cup", top(potmCount))
+    + board("Scoring runs", "Most league and cup games in a row with a goal", top(runs).filter(([, v]) => v > 1))
+    + board("Clean sheets", "Goalkeepers, league and cup", has.lineup ? top(cs) : []);
+  if (lb) { $("lbg").insertAdjacentHTML("afterbegin", lb); $("leaderboards").hidden = false; }
+
+  // player of the month
+  const pm = POTM_MONTH.filter(x => x[1]);
+  if (pm.length) { const [mo, who, why] = pm[pm.length - 1], p = sq[key(who)];
+    $("potm-main").innerHTML = `<div class="ph"${p?.[3] ? ` style="background-image:url('${esc(p[3])}');color:transparent"` : ""}>${p ? p[0] : ""}</div><div><div class="k">Player of the Month · ${esc(mo)}</div><h2>${esc(N(who))}</h2>${why ? `<p>${esc(why)}</p>` : ""}${p ? `<p style="margin-top:22px"><button class="btn o" id="potm-btn">See profile</button></p>` : ""}</div>`;
+    if (p) $("potm-btn").onclick = () => openPlayer(p);
+    $("potm-past").innerHTML = (pm.length > 1 ? `<span style="background:none;padding-left:0;color:var(--dim)">Past winners</span>` : "") + pm.slice(0, -1).reverse().map(([m, w]) => `<span><b>${esc(m)}</b>${esc(N(w))}</span>`).join("");
+    $("potm").hidden = false; }
+
+  // instagram strip
+  const ig = INSTAGRAM.filter(x => x[0] && x[1]);
+  if (ig.length) { $("ig").innerHTML = ig.map(([img, url, cap]) => `<a href="${esc(url)}" target="_blank" rel="noopener"><img src="${esc(img)}" alt="${esc(cap || "Instagram post")}" loading="lazy">${cap ? `<span>${esc(cap)}</span>` : ""}</a>`).join(""); $("instagram").hidden = false; }
+
+  // open from a shared link
+  const h = location.hash.match(/^#(match|player)-(.+)$/);
+  if (h) { if (h[1] === "match") { const m = M.find(x => x.date === h[2]); if (m) openMatch(m); } else { const p = SQUAD.find(x => String(x[0]) === h[2]); if (p) openPlayer(p); } }
+})();
+
+
+/* FEATURES2: preview, badges, G+A, compare, season story, graphics, phone tidy-up */
+(() => {
+  const N = x => { const t = String(x || "").trim().replace(/\s+/g, " "); return ALIASES[t] || t; };
+  const K = x => N(x).toLowerCase();
+  const names = str => String(str || "").split(",").map(x => x.trim()).filter(Boolean).map(x => { const m = x.match(/^(.*?)\s+(\d+)$/); return [N(m ? m[1] : x), m ? +m[2] : 1]; });
+  const tn = x => String(x || "").toLowerCase().replace(/\b(a?fc|first team|reserves|shadow youth)\b/g, "").replace(/[^a-z]/g, "");
+  const same = (a, b) => { const x = tn(a), y = tn(b); return x && y && (x === y || x.startsWith(y) || y.startsWith(x)); };
+  const M = RESULTS.map((r, i) => ({ ...played[i], r, lineup: names(r[10]).map(x => x[0]), potm: names(r[11]).map(x => x[0]), yel: names(r[12]), red: names(r[13]) }));
+  const C = M.filter(m => m.comp !== "Fr");
+  const has = { lineup: C.some(m => m.lineup.length), potm: C.some(m => m.potm.length), cards: C.some(m => m.yel.length || m.red.length) };
+  const fmt = d => day(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  const score = m => m.home ? `${m.f}–${m.a}` : `${m.a}–${m.f}`;
+  const res = m => m.drawn ? "D" : m.o;
+
+  // per-player numbers, league and cup
+  const P = {};
+  const get = n => P[K(n)] ||= { name: N(n), g: 0, a: 0, apps: 0, potm: 0, y: 0, r: 0, hat: 0, run: 0, cur: 0 };
+  C.forEach(m => {
+    const gs = names(m.goals), scorers = new Set(gs.map(([n]) => K(n)));
+    gs.forEach(([n, c]) => { const p = get(n); p.g += c; if (c >= 3) p.hat++; });
+    names(m.assists).forEach(([n, c]) => get(n).a += c);
+    m.lineup.forEach(n => get(n).apps++); m.potm.forEach(n => get(n).potm++);
+    m.yel.forEach(([n, c]) => get(n).y += c); m.red.forEach(([n, c]) => get(n).r += c);
+    Object.values(P).forEach(p => { if (scorers.has(K(p.name))) { p.cur++; p.run = Math.max(p.run, p.cur); } else p.cur = 0; });
+  });
+  SQUAD.forEach(p => get(p[1]));
+
+  // 1. next match preview
+  if (nx) {
+    const opp = nx[3] === US ? nx[4] : nx[3], home = nx[3] === US;
+    const ti = TABLE.findIndex(t => same(t[0], opp)), tr = TABLE[ti];
+    const last = [...M].reverse().find(m => same(m.opp, opp));
+    const addr = home ? (CONTACT.find(c => /ground/i.test(c[0]))?.[1] || nx[5]) : nx[5];
+    const map = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(addr);
+    $("next").insertAdjacentHTML("beforeend", `<div class="preview">
+      <div><small>Opponent</small><b>${tr ? ord(ti + 1) + " in the table" : esc(opp)}</b><span>${tr ? `${tr[6]} points from ${tr[1]} games · GD ${tr[5] > 0 ? "+" : ""}${tr[5]}` : "Not in the league table"}</span></div>
+      <div><small>Last time we played them</small>${last ? `<b>${res(last) === "W" ? "Won" : res(last) === "L" ? "Lost" : "Drew"} ${score(last)}</b><span>${last.home ? "Home" : "Away"} · ${fmt(last.date)}${last.comp === "Fr" ? " · Friendly" : ""}</span>` : `<b>First meeting</b><span>We haven't played them yet this season</span>`}</div>
+      <div><small>${home ? "Home" : "Away"} · ${esc(nx[5])}</small><a class="btn" href="${map}" target="_blank" rel="noopener">Directions</a></div></div>`);
+  }
+
+  // 2. badges on profiles, 6. matchday graphic in match pages
+  const badges = p => [p.hat && `Hat-trick${p.hat > 1 ? " ×" + p.hat : ""}`, p.run >= 3 && `Scored in ${p.run} in a row`, p.g >= 10 ? "10 goals" : p.g >= 5 && "5 goals", p.a >= 5 && "5 assists", p.potm >= 3 && "3× Player of the Match"].filter(Boolean);
+  const popIn = $("pop-in");
+  const enhance = () => {
+    const h = location.hash;
+    if (h.startsWith("#player-") && !popIn.querySelector(".badges")) {
+      const sq = SQUAD.find(x => "#player-" + x[0] === h); const b = sq ? badges(get(sq[1])) : [];
+      if (b.length) popIn.querySelector(".pf > div:last-child")?.insertAdjacentHTML("beforeend", `<div class="badges">${b.map(x => `<span>${esc(x)}</span>`).join("")}</div>`);
+    }
+    if (h.startsWith("#match-") && !popIn.querySelector(".gfx")) {
+      const m = M.find(x => "#match-" + x.date === h);
+      if (m) { popIn.insertAdjacentHTML("beforeend", `<div class="gfx"><h4>Result graphic</h4><button class="btn" id="gfxBtn">Make result graphic</button><div id="gfxOut"></div></div>`); $("gfxBtn").onclick = () => graphic(m); }
+    }
+  };
+  new MutationObserver(enhance).observe(popIn, { childList: true }); enhance();
+
+  const crest = new Image(); crest.src = "crest.png";
+  async function graphic(m) {
+    const out = $("gfxOut"); out.textContent = "Making the graphic…";
+    const wait = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms))]);
+    try { await wait(Promise.all([document.fonts.load('900 200px "Big Shoulders Display"'), document.fonts.load('600 40px "Saira"')]), 2500); } catch (e) {}
+    if (!crest.complete) await wait(new Promise(r => { crest.onload = crest.onerror = r; }), 2500);
+    const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+    x.fillStyle = "#040203"; x.fillRect(0, 0, W, H);
+    const glow = (cx, cy, r, a) => { const g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, `rgba(180,0,1,${a})`); g.addColorStop(1, "rgba(180,0,1,0)"); x.fillStyle = g; x.fillRect(0, 0, W, H); };
+    glow(0, 0, 900, .75); glow(W, H, 900, .6);
+    const HF = '"Big Shoulders Display","Arial Narrow",Impact,sans-serif', BF = '"Saira",system-ui,sans-serif';
+    x.textAlign = "center"; x.fillStyle = "#FBF9F9";
+    if (crest.naturalWidth) x.drawImage(crest, W / 2 - 90, 70, 180, 180);
+    x.font = `700 34px ${BF}`; x.fillStyle = "#ff3b3c"; x.fillText("FULL TIME", W / 2, 310);
+    x.fillStyle = "#FBF9F9"; x.font = `600 30px ${BF}`; x.fillText(`${(COMPS[m.comp] || m.comp).toUpperCase()} · ${fmt(m.date).toUpperCase()}`, W / 2, 360);
+    const fit = (t, size, maxW) => { let s = size; do { x.font = `900 ${s}px ${HF}`; s -= 4; } while (x.measureText(t).width > maxW && s > 30); };
+    const hn = (m.home ? US : m.opp).toUpperCase(), an = (m.home ? m.opp : US).toUpperCase();
+    fit(hn, 96, 940); x.fillText(hn, W / 2, 490);
+    x.font = `900 90px ${HF}`; x.fillStyle = "#ff3b3c"; x.fillText("V", W / 2, 590); x.fillStyle = "#FBF9F9";
+    fit(an, 96, 940); x.fillText(an, W / 2, 690);
+    x.font = `900 300px ${HF}`; x.fillText(score(m), W / 2, 980);
+    const gl = names(m.goals).map(([n, c]) => n + (c > 1 ? " " + c : "")).join(", ");
+    if (gl) { x.font = `600 32px ${BF}`; const words = ("⚽ " + gl).split(" "); let line = "", y = 1070;
+      for (const w of words) { const t = line ? line + " " + w : w; if (x.measureText(t).width > 940) { x.fillText(line, W / 2, y); y += 44; line = w; } else line = t; } if (line) x.fillText(line, W / 2, y); }
+    x.fillStyle = "#B40001"; x.fillRect(0, H - 90, W, 90); x.fillStyle = "#FBF9F9"; x.font = `900 52px ${HF}`; x.fillText("CHEAT DAZE FC", W / 2, H - 28);
+    let url; try { url = c.toDataURL("image/png"); } catch (e) { out.textContent = "Sorry, the graphic couldn't be made on this device."; return; }
+    out.innerHTML = `<img src="${url}" alt="Result graphic: ${esc(hn)} ${score(m)} ${esc(an)}"><p class="sample">On iPhone: press and hold the picture, then tap Save to Photos. On a computer: right-click and save it.</p>`;
+    c.toBlob(b => { try { const f = new File([b], `cheat-daze-${m.date}.png`, { type: "image/png" });
+      if (navigator.canShare?.({ files: [f] })) { out.insertAdjacentHTML("beforeend", `<button class="btn o" id="gfxShare">Share or save</button>`); $("gfxShare").onclick = () => navigator.share({ files: [f] }).catch(() => {}); } } catch (e) {} });
+  }
+
+  // 3. goals + assists leaderboard
+  const ga = Object.values(P).filter(p => p.g + p.a > 0).sort((a, b) => (b.g + b.a) - (a.g + a.a) || b.g - a.g || a.name.localeCompare(b.name));
+  if (ga.length) { $("lbg").insertAdjacentHTML("afterbegin", `<div class="lbc"><h4>Goals + assists</h4><p>League and cup</p><ol>${ga.slice(0, 5).map(p => `<li><span>${esc(p.name)} <small class="more">${p.g}G ${p.a}A</small></span><b>${p.g + p.a}</b></li>`).join("")}</ol></div>`); $("leaderboards").hidden = false; }
+
+  // 4. compare two players
+  const pool = Object.values(P).filter(p => p.g + p.a + p.apps + p.potm > 0 || SQUAD.some(s => K(s[1]) === K(p.name))).sort((a, b) => (b.g + b.a) - (a.g + a.a) || a.name.localeCompare(b.name));
+  if (pool.length >= 2) {
+    const opts = pool.map((p, i) => `<option value="${i}">${esc(p.name)}</option>`).join("");
+    $("cmpA").innerHTML = opts; $("cmpB").innerHTML = opts; $("cmpB").value = "1";
+    const rows = [["g", "Goals"], ["a", "Assists"], ["ga", "Goals + assists"], ["run", "Longest scoring run"], ["hat", "Hat-tricks"], has.lineup && ["apps", "Appearances"], has.potm && ["potm", "Player of the Match"], has.cards && ["y", "Yellow cards", true], has.cards && ["r", "Red cards", true]].filter(Boolean);
+    const draw = () => { const a = pool[$("cmpA").value], b = pool[$("cmpB").value]; const v = (p, k) => k === "ga" ? p.g + p.a : p[k];
+      $("cmpT").innerHTML = rows.map(([k, l, low]) => { const x = v(a, k), y = v(b, k), wa = low ? x < y : x > y, wb = low ? y < x : y > x;
+        return `<tr><td class="${wa ? "win" : ""}">${x}</td><td>${l}</td><td class="${wb ? "win" : ""}">${y}</td></tr>`; }).join(""); };
+    $("cmpA").onchange = $("cmpB").onchange = draw; draw(); $("compare").hidden = false;
+  }
+
+  // 5. season story
+  const lg = M.filter(m => m.comp === "PD");
+  if (lg.length) {
+    let pts = 0; const pp = lg.map(m => (pts += m.f > m.a ? 3 : m.f === m.a ? 1 : 0, { m, pts }));
+    const W = 600, H = 250, pl = 36, pr = 30, pt = 18, pb = 40, mx = Math.max(3, pp[pp.length - 1].pts), n = pp.length;
+    const X = i => pl + (n === 1 ? (W - pl - pr) / 2 : i * (W - pl - pr) / (n - 1)), Y = v => pt + (H - pt - pb) * (1 - v / mx);
+    const col = m => res(m) === "W" ? "#1e9e4a" : res(m) === "L" ? "#ff3b3c" : "#FBF9F9";
+    const grid = [0, Math.round(mx / 2), mx].map(v => `<line x1="${pl}" x2="${W - pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#2a1a1b"/><text x="${pl - 8}" y="${Y(v) + 4}" fill="#b9b1b1" font-size="14" text-anchor="end">${v}</text>`).join("");
+    $("ptsChart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Points after each league game, ${pts} points from ${n} games">${grid}
+      <polyline fill="none" stroke="#B40001" stroke-width="3" points="${pp.map((p, i) => `${X(i)},${Y(p.pts)}`).join(" ")}"/>
+      ${pp.map((p, i) => `<circle cx="${X(i)}" cy="${Y(p.pts)}" r="6" fill="${col(p.m)}"><title>${esc(p.m.opp)} ${score(p.m)}: ${p.pts} pts</title></circle><text x="${X(i)}" y="${H - 12}" fill="#b9b1b1" font-size="14" text-anchor="middle">${day(p.m.date).getDate()} ${MON[day(p.m.date).getMonth()]}</text>`).join("")}</svg>
+      <p class="sample">Green win, white draw, red loss.</p>`;
+    const rec2 = ms => { const w = ms.filter(m => m.f > m.a).length, d = ms.filter(m => m.f === m.a).length; return `<b>P${ms.length} W${w} D${d} L${ms.length - w - d}</b> · scored ${ms.reduce((s, m) => s + m.f, 0)}, conceded ${ms.reduce((s, m) => s + m.a, 0)} · ${w * 3 + d} pts`; };
+    const us = TABLE.find(t => t[0] === US), ourP = us ? us[1] : lg.length;
+    const most = TABLE.length ? TABLE.reduce((a, t) => t[1] > a[1] ? t : a, TABLE[0]) : null, top = TABLE[0];
+    const hand = top && top[0] !== US ? top[1] - ourP : 0;
+    $("ha").innerHTML = `<div><h4>Home</h4><p>${rec2(lg.filter(m => m.home))}</p></div><div><h4>Away</h4><p>${rec2(lg.filter(m => !m.home))}</p></div>
+      <div><h4>Games in hand</h4><p>${TABLE.length ? `We've played <b>${ourP}</b>. ${top[0] !== US ? `Leaders ${esc(top[0])} have played <b>${top[1]}</b>, so we have <b>${hand > 0 ? hand + " game" + (hand > 1 ? "s" : "") + " in hand" : "no games in hand"}</b> on them.` : ""}${most && most[1] > ourP && most[0] !== top[0] ? ` Some teams have played ${most[1]}.` : ""}` : `We've played <b>${ourP}</b> league games.`} ${(pts / n).toFixed(2)} points per game.</p></div>`;
+    $("journey").hidden = false;
+  }
+
+  // 7. phones: show 5 then "Show all", tidier menu
+  [["fx", "fixtures"], ["rs", "results"]].forEach(([id, w]) => { const ul = $(id), n = ul.children.length;
+    if (n > 5) { ul.classList.add("clip"); ul.insertAdjacentHTML("afterend", `<button class="showall" id="${id}-all">Show all ${n} ${w}</button>`);
+      $(id + "-all").onclick = e => { const open = ul.classList.toggle("clip"); e.target.textContent = open ? `Show all ${n} ${w}` : "Show fewer"; }; } });
+  const nav = document.querySelector("nav"), mb = $("mbtn");
+  if (mb) { mb.onclick = () => { const o = nav.classList.toggle("open"); mb.setAttribute("aria-expanded", o); mb.textContent = o ? "Close" : "Menu"; };
+    $("navlinks").addEventListener("click", e => { if (e.target.closest("a")) { nav.classList.remove("open"); mb.setAttribute("aria-expanded", false); mb.textContent = "Menu"; } }); }
+})();
+
+$("stf").innerHTML = STAFF.map(([r,n]) => `<div class="st"><div class="role">${esc(r)}</div><div class="who">${n ? esc(n) : "Name to be confirmed"}</div></div>`).join("");
+$("slots").innerHTML = SLOTS.map(([t,d]) => `<div class="slot"><b>${esc(t)}</b><span>${esc(d)} · available</span></div>`).join("");
+$("ct").innerHTML = CONTACT.map(([k,v,u]) => `<div><dt>${esc(k)}</dt><dd>${u ? `<a href="${esc(u)}">${esc(v)}</a>` : esc(v)}</dd></div>`).join("");
+/* ================= Availability: owner and Editors only =================
+   Uses SQUAD and FIXTURES above. Answers, called-off sessions and the training
+   time and place are in the page's database, whose access rules let only the
+   owner and invited Editors read or change them. Keep them out of this file,
+   because every visitor can read the page's source. */
+(async () => {
+  const TRAINING_DAY = 3, WEEKS = 6;   // 3 = Wednesday
+  const user = await window.claude?.use?.("user");
+  if (!((await user?.canEdit()) ?? false)) return;
+  for (const id of ["availability","av-link","attendance","at-link"]) $(id).hidden = false;
+  // Each of the two opens as its own view; any other link goes back to the homepage.
+  let homeY = scrollY, linked = false;
+  const route = () => {
+    const id = location.hash.slice(1), was = document.body.dataset.view, now = ["availability","attendance"].includes(id) ? id : "";
+    if (now) document.body.dataset.view = now; else delete document.body.dataset.view;
+    $("av-link").toggleAttribute("aria-current", now === "availability"); $("at-link").toggleAttribute("aria-current", now === "attendance");
+    if (now && now !== was) scrollTo({ top: 0, behavior: "instant" });
+    else if (was && !now) {   // a menu link goes to its section, the back button to where you were
+      if (linked && $(id)) $(id).scrollIntoView({ behavior: "instant" }); else { const y = homeY, back = () => scrollTo({ top: y, behavior: "instant" }); back(); requestAnimationFrame(back); }
+    }
+    linked = false;
+  };
+  document.addEventListener("click", ev => { if (!ev.target.closest('a[href^="#"]')) return; linked = true; if (!document.body.dataset.view) homeY = scrollY; }, true);
+  addEventListener("hashchange", route);
+  route();
+  const state = t => { $("av-state").textContent = t; $("av-state").hidden = !t; };
+  const say = t => { $("av-msg").textContent = t; };
+  const db = await claude.use("db");
+  if (!db) return state("Saved answers can't be reached. Reload the page to try again.");
+
+  let answers = {}, sessions = {}, training = {}, sel = null, picked = false, ready = false;
+  const iso = x => `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`;
+  const events = () => {
+    const now = new Date(), out = [], d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    d.setDate(d.getDate() + (TRAINING_DAY - d.getDay() + 7) % 7);
+    for (let i = 0; i < WEEKS; i++, d.setDate(d.getDate() + 7))
+      out.push({ id: "t-" + iso(d), date: iso(d), kind: "training", title: "Training", info: [training.time, training.place].filter(Boolean).join(" · ") || "Time to be confirmed" });
+    for (const f of FIXTURES) if (kick(f).getTime() + 2*36e5 > now.getTime())
+      out.push({ id: "m-" + f[1], date: f[1], kind: "match", title: f[3] === US ? f[4] : f[3], info: `${f[3] === US ? "Home" : "Away"} · Kick-off ${f[2]} · ${f[5]}` });
+    return out.sort((a,b) => a.date.localeCompare(b.date));
+  };
+  const label = e => { const x = day(e.date); return `${WD[x.getDay()].slice(0,3)} ${x.getDate()} ${MON[x.getMonth()]}`; };
+  const get = (e, p) => answers[`${e}_${p}`];
+  const queue = {};
+  const write = (path, data) => queue[path] = (queue[path] || Promise.resolve()).then(() => data ? db.doc(path).set(data) : db.doc(path).delete())
+    .then(() => say(""), () => say("That didn't save. Check your connection and try again."));
+
+  const render = () => {
+    const keep = document.activeElement?.id, sx = $("av-pick").scrollLeft, evs = events();
+    if (!picked || !evs.some(e => e.id === sel)) sel = (evs.find(e => !sessions[e.id]) || evs[0]).id;
+    const got = (e, k) => SQUAD.filter(p => get(e.id, p[0]) === k);
+    $("av-pick").innerHTML = evs.map(e => `<button type="button" id="av-${e.id}" data-pick="${e.id}" aria-pressed="${e.id === sel}">${label(e)}<span>${esc(e.title)}</span><span>${sessions[e.id] ? "Called off" : got(e,"in").length + " in"}</span></button>`).join("");
+    const e = evs.find(x => x.id === sel), yes = got(e,"in"), no = got(e,"out"), off = sessions[e.id], dis = !ready || off ? " disabled" : "";
+    const POS = ["Goalkeeper","Defender","Midfielder","Forward"];
+    const row = p => `<li><span class="av-no">${p[0]}</span><span class="opp">${esc(p[1])}</span><div class="av-seg" role="group" aria-label="${esc(p[1])}">${[["in","In"],["out","Out"]].map(([k,t]) =>
+      `<button type="button" class="${k}" id="av-${p[0]}-${k}" data-p="${p[0]}" data-a="${k}" aria-pressed="${get(e.id,p[0]) === k}"${dis}>${t}</button>`).join("")}</div></li>`;
+    $("av-detail").innerHTML = `<h3 style="font-size:32px">${esc(e.title)}</h3><p style="margin:0">${label(e)} · ${esc(e.info)}</p>${off ? `<p class="av-off">Called off</p>` : ""}
+      <div class="av-figs"><div><b>${yes.length}</b>in</div><div><b>${no.length}</b>out</div><div><b>${SQUAD.length - yes.length - no.length}</b>no reply</div></div>
+      <div class="av-pos">${POS.map(q => `<span>${q}s in: <strong>${yes.filter(p => p[2] === q).length}</strong></span>`).join("")}</div>
+      <div class="av-acts"><button type="button" id="av-copy">Copy summary for the group chat</button>${e.kind === "training" ? `<button type="button" id="av-off"${ready ? "" : " disabled"}>${off ? "Put session back on" : "Call session off"}</button>` : ""}</div>
+      <div class="av-squad">${POS.map(q => `<div><h3>${q}s</h3><ul class="list">${SQUAD.filter(p => p[2] === q).sort((a,b) => a[0] - b[0]).map(row).join("")}</ul></div>`).join("")}</div>`;
+    $("av-pick").scrollLeft = sx;
+    if (keep?.startsWith("av-") && document.activeElement?.id !== keep) $(keep)?.focus({ preventScroll: true });
+  };
+  const summary = () => {
+    const e = events().find(x => x.id === sel), names = k => SQUAD.filter(p => (get(e.id, p[0]) || "") === k).map(p => p[1]);
+    if (sessions[e.id]) return `${e.title}, ${label(e)}: CALLED OFF`;
+    const part = (t, l) => l.length ? `\n\n${t} (${l.length}): ${l.join(", ")}` : "";
+    return `${e.kind === "match" ? "Match v " : ""}${e.title}, ${label(e)}\n${e.info}${part("In", names("in"))}${part("Out", names("out"))}${part("Still to reply", names(""))}\n\nIf you haven't replied, are you in or out?`;
+  };
+  $("availability").addEventListener("click", async ev => {
+    const b = ev.target.closest("button"); if (!b) return;
+    picked = true;
+    const { a, p, pick } = b.dataset;
+    if (a) write(`answers/${sel}_${p}`, get(sel, p) === a ? null : { event: sel, player: +p, answer: a, at: new Date().toISOString() });
+    else if (pick) { sel = pick; say(""); render(); }
+    else if (b.id === "av-off") write(`sessions/${sel}`, sessions[sel] ? null : { off: true });
+    else if (b.id === "av-copy") { try { await navigator.clipboard.writeText(summary()); b.textContent = "Copied"; } catch { say(summary()); } }
+  });
+  const slow = setTimeout(() => state("Saved answers can't be reached yet. Still trying…"), 10000), got = new Set();
+  let register = () => {};   // redraws the training register, set below
+  const listen = (name, put) => db.collection(name).onSnapshot(s => {
+    put(s.docs);
+    if (!s.metadata.fromCache) got.add(name);
+    if (got.size === 3) { ready = true; clearTimeout(slow); state(""); }
+    render(); register();
+  }, () => { ready = false; clearTimeout(slow); state("The connection was lost. Reload the page to carry on."); render(); });
+  render();
+  listen("answers", ds => { answers = {}; for (const x of ds) answers[x.id] = x.data().answer; });
+  listen("sessions", ds => { sessions = {}; for (const x of ds) if (x.data().off) sessions[x.id] = true; });
+  listen("settings", ds => { training = ds.find(x => x.id === "training")?.data() || {}; });
+
+  /* ---- Training register: who actually turned up. One saved entry per player per session. ---- */
+  const atState = t => { $("at-state").textContent = t; $("at-state").hidden = !t; };
+  let came = {}, board = null, atReady = false, atSel = null, atPicked = false, timer = 0;
+  // every training Wednesday so far this season, newest first
+  const past = () => {
+    const now = new Date(), out = [], d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    d.setDate(d.getDate() - (d.getDay() - TRAINING_DAY + 7) % 7);
+    for (const start = new Date(parseInt(CLUB.season), 7, 1); d >= start; d.setDate(d.getDate() - 7)) out.push({ id: "t-" + iso(d), date: iso(d) });
+    return out;
+  };
+  const there = (e, p) => !!came[`${e}_${p}`];
+  const ticks = e => SQUAD.filter(p => there(e.id, p[0])).length;
+  const counted = () => past().filter(e => !sessions[e.id] && ticks(e) > 0);
+  const share = (n, of) => of ? Math.round(n / of * 100) : 0;
+  register = () => {
+    const evs = past(), keep = document.activeElement?.id, sx = $("at-pick").scrollLeft;
+    if (!evs.length) return atState("The register opens on the first Wednesday of the season.");
+    if (!atPicked || !evs.some(e => e.id === atSel)) atSel = (evs.find(e => !sessions[e.id]) || evs[0]).id;
+    const ok = atReady && ready, done = counted(), e = evs.find(x => x.id === atSel), off = sessions[atSel];
+    if (ok) atState("");
+    $("at-pick").innerHTML = evs.map(x => `<button type="button" id="at-${x.id}" data-pick="${x.id}" aria-pressed="${x.id === atSel}">${label(x)}<span>${sessions[x.id] ? "Called off" : ticks(x) ? ticks(x) + " there" : "Not taken"}</span></button>`).join("");
+    const row = p => { const n = done.filter(x => there(x.id, p[0])).length, said = get(atSel, p[0]), here = there(atSel, p[0]);
+      return `<li><span class="av-no">${p[0]}</span><span class="opp">${esc(p[1])}<small>${done.length ? `${share(n, done.length)}% this season (${n} of ${done.length})` : "No sessions yet"}${said === "in" ? " · Said in" : said === "out" ? " · Said out" : ""}</small></span><button type="button" id="at-p${p[0]}" data-p="${p[0]}" aria-label="${esc(p[1])} was there" aria-pressed="${here}"${!ok || off ? " disabled" : ""}>${here ? "There" : "Tick"}</button></li>`; };
+    $("at-detail").innerHTML = `<h3 style="font-size:32px">${label(e)}</h3><p style="margin:0 0 12px">${off ? `<span class="av-off">Called off, so it doesn't count</span>` : `${ticks(e)} of ${SQUAD.length} there`}</p>
+      ${off ? `<button type="button" id="at-on"${ok ? "" : " disabled"}>Put session back on</button>` : ""}
+      <div class="av-squad">${["Goalkeeper","Defender","Midfielder","Forward"].map(q => `<div><h3>${q}s</h3><ul class="list">${SQUAD.filter(p => p[2] === q).sort((a,b) => a[0] - b[0]).map(row).join("")}</ul></div>`).join("")}</div>`;
+    $("at-pick").scrollLeft = sx;
+    if (keep?.startsWith("at-") && document.activeElement?.id !== keep) $(keep)?.focus({ preventScroll: true });
+  };
+  // Visitors may read only this small summary: the best five, once three sessions have been taken.
+  const best = () => {
+    const done = counted();
+    const run = p => { let n = 0; for (const e of done) { if (!there(e.id, p)) break; n++; } return n; };
+    const top = done.length < 3 ? [] : SQUAD.map(p => ({ player: p[0], pct: share(done.filter(e => there(e.id, p[0])).length, done.length), run: run(p[0]) }))
+      .filter(x => x.pct > 0).sort((a,b) => b.pct - a.pct || b.run - a.run || a.player - b.player).slice(0, 5).map(({ player, pct }) => ({ player, pct }));
+    return { season: CLUB.season, sessions: top.length ? done.length : 0, top };
+  };
+  const flat = b => b ? [b.season, b.sessions, ...b.top.map(x => x.player + ":" + x.pct)].join("|") : "";
+  const share5 = () => { clearTimeout(timer); timer = setTimeout(() => {
+    if (!atReady || !ready) return;
+    const b = best(); if (flat(b) !== flat(board)) atWrite("public/attendance", b);
+  }, 1200); };
+  const atWrite = (path, data) => queue[path] = (queue[path] || Promise.resolve()).then(() => data ? db.doc(path).set(data) : db.doc(path).delete())
+    .then(() => { $("at-msg").textContent = ""; }, () => { $("at-msg").textContent = "That didn't save. Check your connection and try again."; });
+  $("attendance").addEventListener("click", ev => {
+    const b = ev.target.closest("button"); if (!b) return;
+    atPicked = true;
+    if (b.dataset.pick) { atSel = b.dataset.pick; return register(); }
+    if (b.id === "at-on") atWrite(`sessions/${atSel}`, null).then(share5);
+    else if (b.dataset.p) atWrite(`attendance/${atSel}_${b.dataset.p}`, there(atSel, b.dataset.p) ? null : { event: atSel, player: +b.dataset.p }).then(share5);
+  });
+  const seen = new Set(), atDone = (name, s) => {
+    if (!s.metadata.fromCache) seen.add(name);
+    if (seen.size === 2 && !atReady) { atReady = true; share5(); }
+    register();
+  };
+  const atLost = () => { atReady = false; register(); atState("The connection was lost. Reload the page to carry on."); };
+  register();
+  db.collection("attendance").onSnapshot(s => { came = {}; for (const x of s.docs) came[x.id] = true; atDone("attendance", s); }, atLost);
+  db.doc("public/attendance").onSnapshot(s => { board = s.exists ? s.data() : null; atDone("public", s); }, atLost);
+})();
+
+/* Best training attendance, for everyone. Signed-in visitors get the saved top five;
+   signed-out visitors can't read saved data, so they see the copy below.
+   To refresh it, paste the "public/attendance" entry from the page's database. */
+const BEST_ATTENDANCE = { season: "2026/27", sessions: 0, top: [] };
+{
+  const show = b => {
+    const rows = (Array.isArray(b?.top) ? b.top : []).slice(0, 5).map(x => [SQUAD.find(p => p[0] === x.player), Math.min(100, Math.max(0, Number(x.pct) || 0))]).filter(x => x[0]);
+    $("best-attendance").hidden = !rows.length || b.season !== CLUB.season;
+    $("best-att-bars").innerHTML = rows.map(([p, v]) => `<div class="bar"><span class="n">${esc(p[1])}</span><span class="t"><i style="width:${v}%"></i></span><b style="font-size:20px">${v}%</b></div>`).join("");
+    $("best-att-note").textContent = `Top five from ${Number(b?.sessions) || 0} Wednesday sessions this season.`;
+  };
+  show(BEST_ATTENDANCE);
+  (async () => {
+    const db = await window.claude?.use?.("db");
+    db?.doc("public/attendance").onSnapshot(s => { if (s.exists) show(s.data()); }, () => {});
+  })();
+}
+}
+</script>
+<script>
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+// An app left open in the background picks up new results when it's opened again.
+{ let left = 0; document.addEventListener("visibilitychange", () => {
+  if (document.hidden) left = Date.now(); else if (left && Date.now() - left > 15 * 6e4) location.reload(); }); }
+</script>
+</body>
+</html>
