@@ -165,42 +165,6 @@ footer img{width:56px;height:56px}
 .vid small{color:var(--dim);font-size:15px}
 .vid .go{display:inline-block;margin-top:16px;font-weight:700;border-bottom:2px solid var(--red)}
 @media(max-width:700px){.vid{grid-template-columns:1fr}}
-/* availability (owner and Editors only) */
-#availability button{font:600 16px/1.2 var(--b);color:var(--ink);min-height:44px;border-radius:10px;border:1px solid rgba(251,249,249,.35);background:var(--card);padding:0 16px;cursor:pointer}
-#availability button:disabled{opacity:.5;cursor:default}
-#availability .av-pick{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 14px;margin:0 -4px 14px;scrollbar-width:thin}
-#availability .av-pick button{flex:none;display:grid;gap:2px;text-align:left;padding:10px 14px;max-width:190px}
-.av-pick span{font-size:14px;font-weight:500;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#availability .av-pick [aria-pressed=true]{background:var(--red);border-color:var(--red)}
-.av-pick [aria-pressed=true] span{color:var(--ink)}
-.av-figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:linear-gradient(100deg,var(--red),var(--maroon));border-radius:16px;margin:18px 0 12px}
-.av-figs div{padding:14px 18px}.av-figs b{display:block;font:900 clamp(48px,8vw,80px)/1 var(--h)}
-.av-pos,.av-acts{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:14px}.av-acts{gap:8px}
-.av-off{color:#ff8d8d;font-weight:700}
-.av-squad{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 48px}
-.av-squad h3{color:var(--dim);font-size:22px;margin:24px 0 8px}
-.av-squad .list li{grid-template-columns:40px minmax(0,1fr) auto}
-.av-no{font:800 30px/1 var(--h);color:var(--dim);text-align:center}
-.av-seg{display:flex;gap:6px}#availability .av-seg button{min-width:52px;padding:0 10px}
-#availability .av-seg .in[aria-pressed=true]{background:#1e8a44;border-color:#1e8a44}
-#availability .av-seg .out[aria-pressed=true]{background:var(--red);border-color:var(--red)}
-#av-msg{min-height:24px;margin:12px 0 0;white-space:pre-line}
-@media(max-width:600px){.av-squad .list li{grid-template-columns:34px minmax(0,1fr) auto;gap:8px}.av-figs div{padding:12px}}
-
-/* Availability and Attendance open as their own views from the menu, off the homepage */
-#availability,#attendance,body[data-view]>header,body[data-view]>section{display:none}
-body[data-view=availability]>#availability,body[data-view=attendance]>#attendance{display:block;min-height:80vh}
-nav .scroll a[aria-current]{color:var(--ink);background:var(--red)}
-.home-link{display:inline-flex;align-items:center;min-height:44px;margin-bottom:12px;font-weight:600}
-/* training register (owner and Editors only) and public best attendance */
-#attendance button{font:600 16px/1.2 var(--b);color:var(--ink);min-height:44px;border-radius:10px;border:1px solid rgba(251,249,249,.35);background:var(--card);padding:0 16px;cursor:pointer}
-#attendance button:disabled{opacity:.5;cursor:default}
-#attendance .av-pick{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 14px;margin:0 -4px 14px;scrollbar-width:thin}
-#attendance .av-pick button{flex:none;display:grid;gap:2px;text-align:left;padding:10px 14px}
-#attendance .av-pick [aria-pressed=true]{background:var(--red);border-color:var(--red)}
-#attendance .list [aria-pressed=true]{background:#1e8a44;border-color:#1e8a44}
-#attendance .list button{min-width:92px}
-#at-msg{min-height:24px;margin:12px 0 0}
 
 /* FEATURES: profiles, leaderboards, POTM, match pages, Instagram */
 .pl.tap,#rs li.tap{cursor:pointer}
@@ -307,7 +271,7 @@ dialog.pop::backdrop{background:rgba(4,2,3,.78);backdrop-filter:blur(4px);-webki
     <a class="brand" href="#top"><img src="crest.png" alt="Cheat Daze FC crest"><span>Cheat Daze FC</span></a>
     <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="navlinks">Menu</button>
     <div class="scroll" id="navlinks"><a href="portal/">Player login</a>
-      <a href="#availability" id="av-link" hidden>Availability</a><a href="#attendance" id="at-link" hidden>Attendance</a><a href="#fixtures">Fixtures</a><a href="#results">Results</a><a href="#table">Table</a><a href="#stats">Stats</a><a href="#squad">Squad</a><a href="#kits">Kits</a><a href="#watch">Video</a><a href="#staff">Staff</a><a href="#sponsors">Sponsors</a><a href="#join">Join</a><a href="#contact">Contact</a>
+      <a href="#fixtures">Fixtures</a><a href="#results">Results</a><a href="#table">Table</a><a href="#stats">Stats</a><a href="#squad">Squad</a><a href="#kits">Kits</a><a href="#watch">Video</a><a href="#staff">Staff</a><a href="#sponsors">Sponsors</a><a href="#join">Join</a><a href="#contact">Contact</a>
     </div>
   </div>
 </nav>
@@ -331,30 +295,6 @@ dialog.pop::backdrop{background:rgba(4,2,3,.78);backdrop-filter:blur(4px);-webki
   <div class="wrap">
     <div class="potm" id="potm-main"></div>
     <div class="past" id="potm-past"></div>
-  </div>
-</section>
-
-<section class="band" id="availability" hidden>
-  <div class="wrap">
-    <a class="home-link" href="#top">Back to homepage</a>
-    <div class="head"><h2>Availability</h2><p>Only you and Editors can see this section</p></div>
-    <p>Pick a session, then tap In or Out for each player. Tap again to clear.</p>
-    <p class="tag" id="av-state" role="status">Loading answers…</p>
-    <div class="av-pick" id="av-pick"></div>
-    <div id="av-detail"></div>
-    <p id="av-msg" role="status"></p>
-  </div>
-</section>
-
-<section class="band" id="attendance" hidden>
-  <div class="wrap">
-    <a class="home-link" href="#top">Back to homepage</a>
-    <div class="head"><h2>Training attendance</h2><p>Only you and Editors can see this section</p></div>
-    <p>Pick a Wednesday, then tap each player who turned up. A session counts towards the season once at least one player is ticked. Sessions called off never count.</p>
-    <p class="tag" id="at-state" role="status">Loading the register…</p>
-    <div class="av-pick" id="at-pick"></div>
-    <div id="at-detail"></div>
-    <p id="at-msg" role="status"></p>
   </div>
 </section>
 
@@ -1016,157 +956,6 @@ $("ct").innerHTML = CONTACT.map(([k,v,u]) => `<div><dt>${esc(k)}</dt><dd>${u ? `
     out.innerHTML = `<img src="${url}" alt="Matchday graphic: ${esc(f[3])} v ${esc(f[4])}"><p class="sample">On iPhone: press and hold the picture, then tap Save to Photos. On a computer: right-click and save it.</p>`;
   }
 })();
-/* ================= Availability: owner and Editors only =================
-   Uses SQUAD and FIXTURES above. Answers, called-off sessions and the training
-   time and place are in the page's database, whose access rules let only the
-   owner and invited Editors read or change them. Keep them out of this file,
-   because every visitor can read the page's source. */
-(async () => {
-  const TRAINING_DAY = 3, WEEKS = 6;   // 3 = Wednesday
-  const user = await window.claude?.use?.("user");
-  if (!((await user?.canEdit()) ?? false)) return;
-  for (const id of ["availability","av-link","attendance","at-link"]) $(id).hidden = false;
-  let homeY = scrollY, linked = false;
-  const route = () => {
-    const id = location.hash.slice(1), was = document.body.dataset.view, now = ["availability","attendance"].includes(id) ? id : "";
-    if (now) document.body.dataset.view = now; else delete document.body.dataset.view;
-    $("av-link").toggleAttribute("aria-current", now === "availability"); $("at-link").toggleAttribute("aria-current", now === "attendance");
-    if (now && now !== was) scrollTo({ top: 0, behavior: "instant" });
-    else if (was && !now) {   // a menu link goes to its section, the back button to where you were
-      if (linked && $(id)) $(id).scrollIntoView({ behavior: "instant" }); else { const y = homeY, back = () => scrollTo({ top: y, behavior: "instant" }); back(); requestAnimationFrame(back); }
-    }
-    linked = false;
-  };
-  document.addEventListener("click", ev => { if (!ev.target.closest('a[href^="#"]')) return; linked = true; if (!document.body.dataset.view) homeY = scrollY; }, true);
-  addEventListener("hashchange", route);
-  route();
-  const state = t => { $("av-state").textContent = t; $("av-state").hidden = !t; };
-  const say = t => { $("av-msg").textContent = t; };
-  const db = await claude.use("db");
-  if (!db) return state("Saved answers can't be reached. Reload the page to try again.");
-
-  let answers = {}, sessions = {}, training = {}, sel = null, picked = false, ready = false;
-  const iso = x => `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`;
-  const events = () => {
-    const now = new Date(), out = [], d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    d.setDate(d.getDate() + (TRAINING_DAY - d.getDay() + 7) % 7);
-    for (let i = 0; i < WEEKS; i++, d.setDate(d.getDate() + 7))
-      out.push({ id: "t-" + iso(d), date: iso(d), kind: "training", title: "Training", info: [training.time, training.place].filter(Boolean).join(" · ") || "Time to be confirmed" });
-    for (const f of FIXTURES) if (kick(f).getTime() + 2*36e5 > now.getTime())
-      out.push({ id: "m-" + f[1], date: f[1], kind: "match", title: f[3] === US ? f[4] : f[3], info: `${f[3] === US ? "Home" : "Away"} · Kick-off ${f[2]} · ${f[5]}` });
-    return out.sort((a,b) => a.date.localeCompare(b.date));
-  };
-  const label = e => { const x = day(e.date); return `${WD[x.getDay()].slice(0,3)} ${x.getDate()} ${MON[x.getMonth()]}`; };
-  const get = (e, p) => answers[`${e}_${p}`];
-  const queue = {};
-  const write = (path, data) => queue[path] = (queue[path] || Promise.resolve()).then(() => data ? db.doc(path).set(data) : db.doc(path).delete())
-    .then(() => say(""), () => say("That didn't save. Check your connection and try again."));
-
-  const render = () => {
-    const keep = document.activeElement?.id, sx = $("av-pick").scrollLeft, evs = events();
-    if (!picked || !evs.some(e => e.id === sel)) sel = (evs.find(e => !sessions[e.id]) || evs[0]).id;
-    const got = (e, k) => SQUAD.filter(p => get(e.id, p[0]) === k);
-    $("av-pick").innerHTML = evs.map(e => `<button type="button" id="av-${e.id}" data-pick="${e.id}" aria-pressed="${e.id === sel}">${label(e)}<span>${esc(e.title)}</span><span>${sessions[e.id] ? "Called off" : got(e,"in").length + " in"}</span></button>`).join("");
-    const e = evs.find(x => x.id === sel), yes = got(e,"in"), no = got(e,"out"), off = sessions[e.id], dis = !ready || off ? " disabled" : "";
-    const POS = ["Goalkeeper","Defender","Midfielder","Forward"];
-    const row = p => `<li><span class="av-no">${p[0]}</span><span class="opp">${esc(p[1])}</span><div class="av-seg" role="group" aria-label="${esc(p[1])}">${[["in","In"],["out","Out"]].map(([k,t]) =>
-      `<button type="button" class="${k}" id="av-${p[0]}-${k}" data-p="${p[0]}" data-a="${k}" aria-pressed="${get(e.id,p[0]) === k}"${dis}>${t}</button>`).join("")}</div></li>`;
-    $("av-detail").innerHTML = `<h3 style="font-size:32px">${esc(e.title)}</h3><p style="margin:0">${label(e)} · ${esc(e.info)}</p>${off ? `<p class="av-off">Called off</p>` : ""}
-      <div class="av-figs"><div><b>${yes.length}</b>in</div><div><b>${no.length}</b>out</div><div><b>${SQUAD.length - yes.length - no.length}</b>no reply</div></div>
-      <div class="av-pos">${POS.map(q => `<span>${q}s in: <strong>${yes.filter(p => p[2] === q).length}</strong></span>`).join("")}</div>
-      <div class="av-acts"><button type="button" id="av-copy">Copy summary for the group chat</button>${e.kind === "training" ? `<button type="button" id="av-off"${ready ? "" : " disabled"}>${off ? "Put session back on" : "Call session off"}</button>` : ""}</div>
-      <div class="av-squad">${POS.map(q => `<div><h3>${q}s</h3><ul class="list">${SQUAD.filter(p => p[2] === q).sort((a,b) => a[0] - b[0]).map(row).join("")}</ul></div>`).join("")}</div>`;
-    $("av-pick").scrollLeft = sx;
-    if (keep?.startsWith("av-") && document.activeElement?.id !== keep) $(keep)?.focus({ preventScroll: true });
-  };
-  const summary = () => {
-    const e = events().find(x => x.id === sel), names = k => SQUAD.filter(p => (get(e.id, p[0]) || "") === k).map(p => p[1]);
-    if (sessions[e.id]) return `${e.title}, ${label(e)}: CALLED OFF`;
-    const part = (t, l) => l.length ? `\n\n${t} (${l.length}): ${l.join(", ")}` : "";
-    return `${e.kind === "match" ? "Match v " : ""}${e.title}, ${label(e)}\n${e.info}${part("In", names("in"))}${part("Out", names("out"))}${part("Still to reply", names(""))}\n\nIf you haven't replied, are you in or out?`;
-  };
-  $("availability").addEventListener("click", async ev => {
-    const b = ev.target.closest("button"); if (!b) return;
-    picked = true;
-    const { a, p, pick } = b.dataset;
-    if (a) write(`answers/${sel}_${p}`, get(sel, p) === a ? null : { event: sel, player: +p, answer: a, at: new Date().toISOString() });
-    else if (pick) { sel = pick; say(""); render(); }
-    else if (b.id === "av-off") write(`sessions/${sel}`, sessions[sel] ? null : { off: true });
-    else if (b.id === "av-copy") { try { await navigator.clipboard.writeText(summary()); b.textContent = "Copied"; } catch { say(summary()); } }
-  });
-  const slow = setTimeout(() => state("Saved answers can't be reached yet. Still trying…"), 10000), got = new Set();
-  let register = () => {};   // redraws the training register, set below
-  const listen = (name, put) => db.collection(name).onSnapshot(s => {
-    put(s.docs);
-    if (!s.metadata.fromCache) got.add(name);
-    if (got.size === 3) { ready = true; clearTimeout(slow); state(""); }
-    render(); register();
-  }, () => { ready = false; clearTimeout(slow); state("The connection was lost. Reload the page to carry on."); render(); });
-  render();
-  listen("answers", ds => { answers = {}; for (const x of ds) answers[x.id] = x.data().answer; });
-  listen("sessions", ds => { sessions = {}; for (const x of ds) if (x.data().off) sessions[x.id] = true; });
-  listen("settings", ds => { training = ds.find(x => x.id === "training")?.data() || {}; });
-
-  /* ---- Training register: who actually turned up. One saved entry per player per session. ---- */
-  const atState = t => { $("at-state").textContent = t; $("at-state").hidden = !t; };
-  let came = {}, board = null, atReady = false, atSel = null, atPicked = false, timer = 0;
-  const past = () => {
-    const now = new Date(), out = [], d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    d.setDate(d.getDate() - (d.getDay() - TRAINING_DAY + 7) % 7);
-    for (const start = new Date(parseInt(CLUB.season), 7, 1); d >= start; d.setDate(d.getDate() - 7)) out.push({ id: "t-" + iso(d), date: iso(d) });
-    return out;
-  };
-  const there = (e, p) => !!came[`${e}_${p}`];
-  const ticks = e => SQUAD.filter(p => there(e.id, p[0])).length;
-  const counted = () => past().filter(e => !sessions[e.id] && ticks(e) > 0);
-  const share = (n, of) => of ? Math.round(n / of * 100) : 0;
-  register = () => {
-    const evs = past(), keep = document.activeElement?.id, sx = $("at-pick").scrollLeft;
-    if (!evs.length) return atState("The register opens on the first Wednesday of the season.");
-    if (!atPicked || !evs.some(e => e.id === atSel)) atSel = (evs.find(e => !sessions[e.id]) || evs[0]).id;
-    const ok = atReady && ready, done = counted(), e = evs.find(x => x.id === atSel), off = sessions[atSel];
-    if (ok) atState("");
-    $("at-pick").innerHTML = evs.map(x => `<button type="button" id="at-${x.id}" data-pick="${x.id}" aria-pressed="${x.id === atSel}">${label(x)}<span>${sessions[x.id] ? "Called off" : ticks(x) ? ticks(x) + " there" : "Not taken"}</span></button>`).join("");
-    const row = p => { const n = done.filter(x => there(x.id, p[0])).length, said = get(atSel, p[0]), here = there(atSel, p[0]);
-      return `<li><span class="av-no">${p[0]}</span><span class="opp">${esc(p[1])}<small>${done.length ? `${share(n, done.length)}% this season (${n} of ${done.length})` : "No sessions yet"}${said === "in" ? " · Said in" : said === "out" ? " · Said out" : ""}</small></span><button type="button" id="at-p${p[0]}" data-p="${p[0]}" aria-label="${esc(p[1])} was there" aria-pressed="${here}"${!ok || off ? " disabled" : ""}>${here ? "There" : "Tick"}</button></li>`; };
-    $("at-detail").innerHTML = `<h3 style="font-size:32px">${label(e)}</h3><p style="margin:0 0 12px">${off ? `<span class="av-off">Called off, so it doesn't count</span>` : `${ticks(e)} of ${SQUAD.length} there`}</p>
-      ${off ? `<button type="button" id="at-on"${ok ? "" : " disabled"}>Put session back on</button>` : ""}
-      <div class="av-squad">${["Goalkeeper","Defender","Midfielder","Forward"].map(q => `<div><h3>${q}s</h3><ul class="list">${SQUAD.filter(p => p[2] === q).sort((a,b) => a[0] - b[0]).map(row).join("")}</ul></div>`).join("")}</div>`;
-    $("at-pick").scrollLeft = sx;
-    if (keep?.startsWith("at-") && document.activeElement?.id !== keep) $(keep)?.focus({ preventScroll: true });
-  };
-  const best = () => {
-    const done = counted();
-    const run = p => { let n = 0; for (const e of done) { if (!there(e.id, p)) break; n++; } return n; };
-    const top = done.length < 3 ? [] : SQUAD.map(p => ({ player: p[0], pct: share(done.filter(e => there(e.id, p[0])).length, done.length), run: run(p[0]) }))
-      .filter(x => x.pct > 0).sort((a,b) => b.pct - a.pct || b.run - a.run || a.player - b.player).slice(0, 5).map(({ player, pct }) => ({ player, pct }));
-    return { season: CLUB.season, sessions: top.length ? done.length : 0, top };
-  };
-  const flat = b => b ? [b.season, b.sessions, ...b.top.map(x => x.player + ":" + x.pct)].join("|") : "";
-  const share5 = () => { clearTimeout(timer); timer = setTimeout(() => {
-    if (!atReady || !ready) return;
-    const b = best(); if (flat(b) !== flat(board)) atWrite("public/attendance", b);
-  }, 1200); };
-  const atWrite = (path, data) => queue[path] = (queue[path] || Promise.resolve()).then(() => data ? db.doc(path).set(data) : db.doc(path).delete())
-    .then(() => { $("at-msg").textContent = ""; }, () => { $("at-msg").textContent = "That didn't save. Check your connection and try again."; });
-  $("attendance").addEventListener("click", ev => {
-    const b = ev.target.closest("button"); if (!b) return;
-    atPicked = true;
-    if (b.dataset.pick) { atSel = b.dataset.pick; return register(); }
-    if (b.id === "at-on") atWrite(`sessions/${atSel}`, null).then(share5);
-    else if (b.dataset.p) atWrite(`attendance/${atSel}_${b.dataset.p}`, there(atSel, b.dataset.p) ? null : { event: atSel, player: +b.dataset.p }).then(share5);
-  });
-  const seen = new Set(), atDone = (name, s) => {
-    if (!s.metadata.fromCache) seen.add(name);
-    if (seen.size === 2 && !atReady) { atReady = true; share5(); }
-    register();
-  };
-  const atLost = () => { atReady = false; register(); atState("The connection was lost. Reload the page to carry on."); };
-  register();
-  db.collection("attendance").onSnapshot(s => { came = {}; for (const x of s.docs) came[x.id] = true; atDone("attendance", s); }, atLost);
-  db.doc("public/attendance").onSnapshot(s => { board = s.exists ? s.data() : null; atDone("public", s); }, atLost);
-})();
-
 /* Best training attendance, for everyone. Signed-in visitors get the saved top five;
    signed-out visitors can't read saved data, so they see the copy below.
    To refresh it, paste the "public/attendance" entry from the page's database. */
