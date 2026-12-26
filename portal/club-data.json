@@ -1,0 +1,227 @@
+{
+ "season": "2026/27",
+ "squad": [
+  {
+   "number": 1,
+   "name": "Hamzah Berardi",
+   "position": "Goalkeeper"
+  },
+  {
+   "number": 2,
+   "name": "Ibrahim Al Khaddar",
+   "position": "Defender"
+  },
+  {
+   "number": 3,
+   "name": "Lamin Jassey",
+   "position": "Defender"
+  },
+  {
+   "number": 4,
+   "name": "Daanish Ejaz",
+   "position": "Defender"
+  },
+  {
+   "number": 5,
+   "name": "Sohaib Tantouch",
+   "position": "Defender"
+  },
+  {
+   "number": 6,
+   "name": "Jubril Ajet",
+   "position": "Midfielder"
+  },
+  {
+   "number": 7,
+   "name": "Mounib Eshebli",
+   "position": "Forward"
+  },
+  {
+   "number": 8,
+   "name": "Sayef Ahmed",
+   "position": "Midfielder"
+  },
+  {
+   "number": 9,
+   "name": "Usamah Rameh",
+   "position": "Forward"
+  },
+  {
+   "number": 10,
+   "name": "Abdul Nassrat",
+   "position": "Midfielder"
+  },
+  {
+   "number": 11,
+   "name": "Ibrahim Najeh",
+   "position": "Forward"
+  },
+  {
+   "number": 12,
+   "name": "Nomaan Farooq",
+   "position": "Defender"
+  },
+  {
+   "number": 13,
+   "name": "Hamzah Basra",
+   "position": "Defender"
+  },
+  {
+   "number": 14,
+   "name": "Hammad Malik",
+   "position": "Midfielder"
+  },
+  {
+   "number": 15,
+   "name": "Abdulkader Benaida",
+   "position": "Forward"
+  },
+  {
+   "number": 16,
+   "name": "Paul Earlam",
+   "position": "Midfielder"
+  },
+  {
+   "number": 17,
+   "name": "Zak Mahdi",
+   "position": "Defender"
+  },
+  {
+   "number": 18,
+   "name": "Mansour Aldhufairi",
+   "position": "Forward"
+  },
+  {
+   "number": 19,
+   "name": "Shahzad Hussain",
+   "position": "Midfielder"
+  },
+  {
+   "number": 20,
+   "name": "Adel Beldi",
+   "position": "Forward"
+  },
+  {
+   "number": 22,
+   "name": "Papa",
+   "position": "Forward"
+  },
+  {
+   "number": 23,
+   "name": "Rahat Ahmed",
+   "position": "Forward"
+  },
+  {
+   "number": 24,
+   "name": "Bakari Mohamoud",
+   "position": "Midfielder"
+  }
+ ],
+ "fixtures": [
+  {
+   "date": "2027-01-09",
+   "ko": "14:30",
+   "home": true,
+   "opponent": "Wythenshawe Wanderers",
+   "venue": "Astley Sports Village"
+  },
+  {
+   "date": "2027-01-16",
+   "ko": "14:00",
+   "home": false,
+   "opponent": "Winton Wanderers",
+   "venue": "Brookhouse Playing Fields Pitch 1 Grass"
+  },
+  {
+   "date": "2027-01-30",
+   "ko": "14:00",
+   "home": false,
+   "opponent": "Chadderton Cott",
+   "venue": "Failsworth Soccer Centre"
+  },
+  {
+   "date": "2027-02-13",
+   "ko": "14:30",
+   "home": true,
+   "opponent": "AR Elite",
+   "venue": "Astley Sports Village"
+  },
+  {
+   "date": "2027-02-20",
+   "ko": "14:30",
+   "home": true,
+   "opponent": "AFC Urmston Meadowside Redstar",
+   "venue": "Astley Sports Village"
+  },
+  {
+   "date": "2027-03-06",
+   "ko": "14:30",
+   "home": true,
+   "opponent": "Bedians AFC",
+   "venue": "Astley Sports Village"
+  },
+  {
+   "date": "2027-03-13",
+   "ko": "14:30",
+   "home": true,
+   "opponent": "Manchester Rose",
+   "venue": "Astley Sports Village"
+  },
+  {
+   "date": "2027-03-20",
+   "ko": "13:15",
+   "home": false,
+   "opponent": "AFC Oldham",
+   "venue": "Hathershaw College"
+  },
+  {
+   "date": "2027-03-27",
+   "ko": "14:00",
+   "home": false,
+   "opponent": "Oldham Hulmeians",
+   "venue": "Hopwood Hall College Sports Arena Grass Pitch"
+  },
+  {
+   "date": "2027-04-03",
+   "ko": "14:30",
+   "home": true,
+   "opponent": "Chadderton Cott",
+   "venue": "Astley Sports Village"
+  },
+  {
+   "date": "2027-04-10",
+   "ko": "14:30",
+   "home": true,
+   "opponent": "Winton Wanderers",
+   "venue": "Astley Sports Village"
+  },
+  {
+   "date": "2027-04-17",
+   "ko": "13:30",
+   "home": false,
+   "opponent": "Manchester Rose",
+   "venue": "University of Salford (David Lewis Playing Fields)"
+  },
+  {
+   "date": "2027-04-24",
+   "ko": "14:00",
+   "home": false,
+   "opponent": "AFC Urmston Meadowside Redstar",
+   "venue": "Woodsend PF"
+  },
+  {
+   "date": "2027-05-01",
+   "ko": "14:30",
+   "home": true,
+   "opponent": "Bollington United",
+   "venue": "Astley Sports Village"
+  },
+  {
+   "date": "2027-05-08",
+   "ko": "14:00",
+   "home": false,
+   "opponent": "Wythenshawe Wanderers",
+   "venue": "William Scholes Playing Fields Main Pitch Grass"
+  }
+ ]
+}

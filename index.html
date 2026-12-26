@@ -306,7 +306,7 @@ dialog.pop::backdrop{background:rgba(4,2,3,.78);backdrop-filter:blur(4px);-webki
   <div class="wrap">
     <a class="brand" href="#top"><img src="crest.png" alt="Cheat Daze FC crest"><span>Cheat Daze FC</span></a>
     <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="navlinks">Menu</button>
-    <div class="scroll" id="navlinks">
+    <div class="scroll" id="navlinks"><a href="portal/">Player login</a>
       <a href="#availability" id="av-link" hidden>Availability</a><a href="#attendance" id="at-link" hidden>Attendance</a><a href="#fixtures">Fixtures</a><a href="#results">Results</a><a href="#table">Table</a><a href="#stats">Stats</a><a href="#squad">Squad</a><a href="#kits">Kits</a><a href="#watch">Video</a><a href="#staff">Staff</a><a href="#sponsors">Sponsors</a><a href="#join">Join</a><a href="#contact">Contact</a>
     </div>
   </div>
@@ -1191,6 +1191,21 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 // An app left open in the background picks up new results when it's opened again.
 { let left = 0; document.addEventListener("visibilitychange", () => {
   if (document.hidden) left = Date.now(); else if (left && Date.now() - left > 15 * 6e4) location.reload(); }); }
+</script>
+<script>
+(async () => {
+  const [r, c] = await Promise.all([fetch("https://firestore.googleapis.com/v1/projects/cheat-daze-fc/databases/(default)/documents/public/attendance"), fetch("portal/club-data.json")]);
+  if (!r.ok || !c.ok) return;
+  const f = (await r.json()).fields, club = await c.json(), box = document.getElementById("best-attendance"), bars = document.getElementById("best-att-bars");
+  const top = (f.top.arrayValue.values || []).slice(0, 5).map(x => x.mapValue.fields).map(x => [club.squad.find(p => p.number === +x.player.integerValue), Math.min(100, +x.pct.integerValue || 0)]).filter(x => x[0]);
+  if (f.season.stringValue !== club.season || !top.length) return;
+  bars.replaceChildren(...top.map(([p, v]) => {
+    const d = document.createElement("div"); d.className = "bar";
+    d.innerHTML = '<span class="n"></span><span class="t"><i></i></span><b style="font-size:20px"></b>';
+    d.querySelector(".n").textContent = p.name; d.querySelector("i").style.width = v + "%"; d.querySelector("b").textContent = v + "%"; return d; }));
+  document.getElementById("best-att-note").textContent = "Top five from " + (+f.sessions.integerValue || 0) + " Wednesday sessions this season.";
+  box.hidden = false;
+})().catch(() => {});
 </script>
 </body>
 </html>

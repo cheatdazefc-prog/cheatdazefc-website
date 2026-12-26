@@ -1,0 +1,48 @@
+:root{color-scheme:dark;--bg:#040203;--ink:#FBF9F9;--red:#B40001;--maroon:#960001;--dim:#b9b1b1;--line:#2a1a1b;--card:#120708;--in:#1e8a44;
+--h:"Big Shoulders Display","Oswald","Arial Narrow",Impact,sans-serif;--b:"Saira",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);font:16px/1.5 var(--b);overflow-x:clip;background:radial-gradient(700px 420px at 0 0,rgba(180,0,1,.6),transparent 70%),var(--bg) no-repeat;min-height:100vh}
+.wrap{max-width:1000px;margin:0 auto;padding-inline:16px}
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:12px 24px}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font:800 24px/1 var(--h);text-transform:uppercase}
+.brand img{width:48px;height:48px}
+h1,h2,h3{font-family:var(--h);font-weight:800;line-height:1.05;margin:0;text-transform:uppercase}
+h1{font-size:clamp(38px,7vw,56px)}h2{font-size:28px;margin:32px 0 8px}h3{font-size:22px;color:var(--dim);margin:24px 0 8px}
+p{margin:8px 0 16px;max-width:62ch}
+button,input,select{font:600 16px/1.2 var(--b);color:var(--ink);min-height:48px;border-radius:10px;border:1px solid rgba(251,249,249,.35);background:var(--card);padding:0 16px}
+button{cursor:pointer}button:disabled{opacity:.5;cursor:default}
+input,select{width:100%;font-weight:500}
+.red{background:var(--red);border-color:var(--red)}.white{background:var(--ink);color:var(--bg)}
+.quiet{background:transparent;min-height:44px}.link{background:none;border:0;padding:0;text-decoration:underline;font-weight:500}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+label{display:block;margin:12px 0 4px;font-weight:600}
+.card{background:rgba(18,7,8,.85);border:1px solid var(--line);border-radius:16px;padding:20px;max-width:440px}
+.card>button,.card form>button{width:100%;margin-top:16px}#google{margin-top:0}
+.or{text-align:center;color:var(--dim);margin:14px 0 0}
+.small{font-size:14px;color:var(--dim)}
+.note{background:rgba(251,249,249,.08);border-radius:12px;padding:12px 16px}
+.acts{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:0 -4px 24px;padding:4px}
+.tabs button{flex:none}.tabs [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px 14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.list li.empty{display:block;color:var(--dim)}
+.list b{font-weight:700;font-size:17px}.list small{display:block;font-size:14px;color:var(--dim);overflow-wrap:anywhere}
+.date{font:800 15px/1.1 var(--h);text-transform:uppercase;color:var(--dim);text-align:center}.date strong{display:block;font-size:32px;color:var(--ink)}
+.no{font:800 30px/1 var(--h);color:var(--dim);text-align:center}
+.seg{display:flex;gap:6px}.seg button{min-width:56px;padding:0 12px}
+.on-in,.seg .in[aria-pressed=true]{background:var(--in);border-color:var(--in)}
+.seg .out[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.off{color:#ff8d8d;font-weight:700}
+.pick{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 14px;margin:0 -4px 12px;scrollbar-width:thin}
+.pick button{flex:none;display:grid;gap:2px;text-align:left;padding:10px 14px;max-width:190px}
+.pick span{font-size:14px;font-weight:500;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pick [aria-pressed=true]{background:var(--red);border-color:var(--red)}.pick [aria-pressed=true] span{color:var(--ink)}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:linear-gradient(100deg,var(--red),var(--maroon));border-radius:16px;margin:16px 0 12px}
+.figs div{padding:12px 16px}.figs b{display:block;font:900 clamp(48px,8vw,76px)/1 var(--h)}
+.pos{display:flex;flex-wrap:wrap;gap:4px 20px;margin-bottom:12px}
+.squad{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:0 48px}
+.people li{grid-template-columns:minmax(0,1fr) auto}.people .acts{margin:0;justify-content:flex-end}
+#msg{min-height:24px;margin-block:16px 48px;white-space:pre-line}
+@media(max-width:560px){.mine li,.people li{grid-template-columns:44px minmax(0,1fr)}.mine .seg{grid-column:2}.mine .seg button{flex:1}.people li{grid-template-columns:minmax(0,1fr)}.people .acts{justify-content:flex-start}.squad li{grid-template-columns:34px minmax(0,1fr) auto;gap:8px}}

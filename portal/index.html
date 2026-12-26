@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Player portal | Cheat Daze FC</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#040203">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Saira:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="portal.css">
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="../"><img src="../crest.png" alt=""><span>Cheat Daze FC</span></a>
+  <button type="button" id="signout" class="quiet" hidden>Sign out</button>
+</header>
+<main class="wrap">
+  <p id="notice" class="note" role="status">Loading…</p>
+
+  <section id="v-login" hidden>
+    <h1>Player portal</h1>
+    <p>Say if you're in for training and match days.</p>
+    <div class="card">
+      <button type="button" id="google" class="white">Continue with Google</button>
+      <p class="or">or use your email</p>
+      <form id="f-login">
+        <label for="email">Email</label><input id="email" type="email" autocomplete="email" required>
+        <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" minlength="8" required>
+        <button type="submit" id="go" class="red">Sign in</button>
+      </form>
+      <div class="acts"><button type="button" id="mode" class="link">New here? Create a login</button><button type="button" id="forgot" class="link">Forgot password?</button></div>
+    </div>
+    <p class="small">The club keeps your name, email and answers. Only club management can see them. To have them deleted, ask the manager.</p>
+  </section>
+
+  <section id="v-verify" hidden>
+    <h1>Check your email</h1>
+    <p>We sent a link to <strong id="ver-email"></strong>. Tap it to prove the address is yours, then come back here. Look in your spam folder if you can't see it.</p>
+    <div class="acts"><button type="button" id="ver-done" class="red">I've tapped the link</button><button type="button" id="ver-again">Send it again</button></div>
+  </section>
+
+  <section id="v-request" hidden>
+    <h1>Who are you?</h1>
+    <p>The manager checks this and lets you in. You only do it once.</p>
+    <form id="f-request" class="card">
+      <label for="r-player">I am</label><select id="r-player" required></select>
+      <div id="r-other" hidden><label for="r-name">Your full name</label><input id="r-name" autocomplete="name" maxlength="80"></div>
+      <button type="submit" class="red">Ask to be let in</button>
+    </form>
+  </section>
+
+  <section id="v-wait" hidden>
+    <h1>Nearly there</h1>
+    <p>The manager has your request as <strong id="w-name"></strong>. This page opens by itself once you're let in.</p>
+    <button type="button" id="w-change">Change who I am</button>
+  </section>
+
+  <section id="v-app" hidden>
+    <div class="tabs" id="tabs"></div>
+    <div id="p-mine" hidden><h1 id="hello"></h1><p id="todo"></p><h2>Training</h2><ul class="list mine" id="m-train"></ul><h2>Match days</h2><ul class="list mine" id="m-match"></ul></div>
+    <div id="p-avail" hidden><h1>Availability</h1><p>Players answer for themselves. Tap In or Out to answer for someone, or tap again to clear it.</p><div class="pick" id="a-pick"></div><div id="a-detail"></div></div>
+    <div id="p-att" hidden><h1>Training attendance</h1><p>Tap everyone who turned up. A session counts once at least one player is ticked. Called-off sessions never count.</p><div class="pick" id="t-pick"></div><div id="t-detail"></div></div>
+    <div id="p-people" hidden>
+      <h1>People</h1>
+      <h2>Waiting to be let in</h2><ul class="list people" id="reqs"></ul>
+      <h2>Can sign in</h2><ul class="list people" id="mems"></ul>
+      <h2>Training details</h2>
+      <form id="f-train" class="card"><label for="s-time">Time</label><input id="s-time" maxlength="60" placeholder="8pm to 9:30pm"><label for="s-place">Place</label><input id="s-place" maxlength="160"><button type="submit" class="red">Save</button></form>
+    </div>
+  </section>
+  <p id="msg" role="status"></p>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
