@@ -164,14 +164,19 @@ async function decide() {
     if (member) { show("wait"); $("w-name").textContent = member.name; return; }
     if (asked && !changing) { $("w-name").textContent = asked.name; return show("wait"); }
     say(""); show("request");
-  } catch { if (me === user) notice("The portal can't be reached. Check your connection and reload."); }
+  } catch (e) { console.error(e); if (me === user) notice(e.code === "permission-denied" ? "Something went wrong signing you in. Tap Sign out, then sign in again." : "The portal can't be reached. Check your connection and reload."); }
 }
 async function onUser(u) {
   user = u; say(""); opened = ""; memberKey = ""; changing = false; stopAll(); member = asked = null; manager = owner = false; tab = ""; sel = attSel = null;
   if (!u) return show("login");
   if (!u.emailVerified) { $("ver-email").textContent = u.email; return show("verify"); }
-  notice("Signing you in…"); await decide();
+  notice("Signing you in…"); $("signout").hidden = false;
+  // Straight after someone confirms their email, this browser still holds a pass from before; the rules need a new one.
+  try { if (!(await u.getIdTokenResult()).claims.email_verified) await u.getIdToken(true); } catch { return notice("The portal can't be reached. Check your connection and reload."); }
+  if (u === user) await decide();
 }
+const recheck = async () => { await user.reload(); if (!auth.currentUser?.emailVerified) return false; await auth.currentUser.getIdToken(true); await onUser(auth.currentUser); return true; };
+document.addEventListener("visibilitychange", () => { if (!document.hidden && user && !$("v-verify").hidden) recheck().catch(() => {}); });
 
 /* ---------- buttons ---------- */
 const WHY = {
@@ -201,7 +206,7 @@ $("f-login").onsubmit = ev => { ev.preventDefault(); const e = $("email").value.
   }); };
 $("forgot").onclick = ev => { const e = $("email").value.trim(); if (!e) return say("Type your email first, then tap Forgot password.");
   attempt(ev.currentTarget, async () => { await fb.sendPasswordResetEmail(auth, e); say("If that email has a login, a link to set a new password is on its way. Check your spam folder too."); }); };
-$("ver-done").onclick = ev => attempt(ev.currentTarget, async () => { await user.reload(); if (!auth.currentUser.emailVerified) return say("Not confirmed yet. Tap the link in the email first."); await auth.currentUser.getIdToken(true); await onUser(auth.currentUser); });
+$("ver-done").onclick = ev => attempt(ev.currentTarget, async () => { if (!await recheck()) say("Not confirmed yet. Tap the link in the email first."); });
 $("ver-again").onclick = ev => attempt(ev.currentTarget, async () => { await fb.sendEmailVerification(user, { url: location.origin + location.pathname }); say("Sent. It can take a minute."); });
 $("signout").onclick = () => fb.signOut(auth);
 $("w-change").onclick = () => { changing = true; show("request"); };
