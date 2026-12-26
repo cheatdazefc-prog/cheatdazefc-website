@@ -1,5 +1,6 @@
 import { config } from "./config.js";
 import * as fb from "./firebase.js";
+import { lineupGraphic } from "./lineup.js";
 
 const TRAINING_DAY = 3, WEEKS = 6;   // 3 = Wednesday
 const POS = ["Goalkeeper", "Defender", "Midfielder", "Forward"];
@@ -12,7 +13,8 @@ const show = v => { for (const s of document.querySelectorAll("main>section")) s
 
 let club, auth, db, user = null;
 let member = null, asked = null, manager = false, owner = false, changing = false;
-let answers = {}, sessions = {}, came = {}, training = {}, members = [], requests = [];
+let answers = {}, sessions = {}, came = {}, training = {}, members = [], requests = [], teams = {}, charges = [], locked = new Set();
+let teamSel = null, chargeSel = null, showAll = false;
 let tab = "", sel = null, attSel = null, loaded = new Set(), stops = [];
 
 /* ---------- dates and sessions ---------- */
@@ -27,7 +29,7 @@ function upcoming() {
   for (let i = 0; i < WEEKS; i++, d.setDate(d.getDate() + 7)) out.push({ id: "t-" + iso(d), date: iso(d), kind: "training", title: "Training", info: trainingInfo() });
   for (const f of club.fixtures) {
     const k = day(f.date), [h, m] = f.ko.split(":").map(Number); k.setHours(h + 2, m);
-    if (k > new Date()) out.push({ id: "m-" + f.date, date: f.date, kind: "match", title: f.opponent, info: `${f.home ? "Home" : "Away"} · Kick-off ${f.ko} · ${f.venue}` });
+    if (k > new Date()) out.push({ id: "m-" + f.date, date: f.date, kind: "match", home: f.home, ko: f.ko, title: f.opponent, info: `${f.home ? "Home" : "Away"} · Kick-off ${f.ko} · ${f.venue}` });
   }
   return out.sort((a, b) => a.date.localeCompare(b.date));
 }
@@ -37,6 +39,12 @@ function pastTraining() {
   for (const start = new Date(parseInt(club.season), 7, 1); d >= start; d.setDate(d.getDate() - 7)) out.push({ id: "t-" + iso(d), date: iso(d) });
   return out;
 }
+
+/* ---------- staff ----------
+   Someone let in who isn't in the squad answers under their own number, from 901 up. It isn't a shirt number,
+   so they never count in the squad totals, attendance, team picker or fees. */
+const STAFF = 900;
+const staffNumber = () => Math.max(STAFF, ...members.map(m => m.player || 0), ...Object.keys(answers).map(k => +k.split("_")[1])) + 1;
 
 /* ---------- saving ---------- */
 const queue = {};
@@ -62,10 +70,38 @@ const shareBest = () => { clearTimeout(timer); timer = setTimeout(() => {
   const b = best(); if (flat(b) !== flat(board)) save("board", () => fb.setDoc(at("public/attendance"), b));
 }, 1200); };
 
+/* ---------- manager tools ---------- */
+const portalLink = () => location.origin + location.pathname;
+const chase = e => { const quiet = club.squad.filter(p => !answers[`${e.id}_${p.number}`]).map(p => p.name);
+  return `${e.kind === "match" ? "Match v " : ""}${e.title}, ${label(e)}\n${e.info}\n\nStill need an In or Out from:\n${quiet.join("\n")}\n\nTap here to answer: ${portalLink()}`; };
+const pickFor = id => ({ start: teams[id]?.start || [], subs: teams[id]?.subs || [] });
+const money = p => "£" + (p / 100).toFixed(p % 100 ? 2 : 0);
+const direct = job => job().then(() => say(""), () => say("That didn't save. Check your connection and try again."));   // Firestore keeps quick taps in order
+function choose(k, n) {
+  const t = pickFor(teamSel), was = t[k].includes(n), next = { start: t.start.filter(x => x !== n), subs: t.subs.filter(x => x !== n) };
+  if (!was) { if (k === "start" && next.start.length === 11) return say("You've already picked 11. Take someone out first."); next[k].push(n); }
+  $("x-graphic").innerHTML = "";
+  direct(() => fb.setDoc(at("teams/" + teamSel), { event: teamSel, ...next }));
+}
+// Ready-made groups for a new payment: the squad, a picked team, or who came to a recent training session.
+function payers() {
+  const from = today(); from.setDate(from.getDate() - 28);
+  const near = id => day(id.slice(2, 12)) >= from, when = id => label({ date: id.slice(2, 12) });
+  const sessions = [...new Set(Object.keys(came).map(k => k.slice(0, 12)))].filter(near);
+  return [["all", "Everyone in the squad"], ["none", "I'll add players one by one"],
+    ...Object.keys(teams).filter(id => near(id) && teams[id].start.length).sort().reverse().map(id => ["team:" + id, `Team picked for ${when(id)}`]),
+    ...sessions.sort().reverse().map(id => ["came:" + id, `Came to training on ${when(id)}`])];
+}
+function payersOf(v) {
+  if (v === "all") return club.squad; if (v === "none") return [];
+  const [kind, id] = v.split(":"), t = pickFor(id);
+  return club.squad.filter(p => kind === "team" ? t.start.includes(p.number) || t.subs.includes(p.number) : came[`${id}_${p.number}`]);
+}
+
 /* ---------- drawing ---------- */
 const seg = (e, p, name) => `<div class="seg" role="group" aria-label="${esc(name)}">${[["in", "In"], ["out", "Out"]].map(([k, t]) =>
   `<button type="button" class="${k}" id="${tab}-${e.id}-${p}-${k}" data-event="${e.id}" data-player="${p}" data-answer="${k}" aria-pressed="${answers[`${e.id}_${p}`] === k}"${sessions[e.id] || !loaded.has("answers") ? " disabled" : ""}>${t}</button>`).join("")}</div>`;
-const squadLists = row => `<div class="squad">${POS.map(q => [q, club.squad.filter(p => p.position === q)]).filter(x => x[1].length).map(([q, l]) => `<div><h3>${q}s</h3><ul class="list">${l.map(row).join("")}</ul></div>`).join("")}</div>`;
+const squadLists = (row, from = club.squad) => `<div class="squad">${POS.map(q => [q, from.filter(p => p.position === q)]).filter(x => x[1].length).map(([q, l]) => `<div><h3>${q}s</h3><ul class="list">${l.map(row).join("")}</ul></div>`).join("")}</div>`;
 const pills = (evs, cur, text) => evs.map(e => `<button type="button" id="${tab}-pick-${e.id}" data-pick="${e.id}" aria-pressed="${e.id === cur}">${label(e)}${e.title ? `<span>${esc(e.title)}</span>` : ""}<span>${sessions[e.id] ? "Called off" : text(e)}</span></button>`).join("");
 const firstOn = evs => (evs.find(e => !sessions[e.id]) || evs[0])?.id;
 
@@ -80,13 +116,13 @@ const draw = {
   },
   avail() {
     const evs = upcoming(); const cur = evs.some(e => e.id === sel) ? sel : firstOn(evs), e = evs.find(x => x.id === cur), off = sessions[cur];
-    const got = (id, k) => club.squad.filter(p => answers[`${id}_${p.number}`] === k), yes = got(cur, "in"), no = got(cur, "out");
+    const got = (id, k) => club.squad.filter(p => answers[`${id}_${p.number}`] === k), yes = got(cur, "in"), no = got(cur, "out"), staff = members.filter(m => m.player > STAFF);
     $("a-pick").innerHTML = pills(evs, cur, x => got(x.id, "in").length + " in");
     $("a-detail").innerHTML = `<h2 style="margin-top:0">${esc(e.title)}</h2><p style="margin:0">${label(e)} · ${esc(e.info)}</p>${off ? `<p class="off">Called off</p>` : ""}
       <div class="figs"><div><b>${yes.length}</b>in</div><div><b>${no.length}</b>out</div><div><b>${club.squad.length - yes.length - no.length}</b>no reply</div></div>
       <div class="pos">${POS.map(q => `<span>${q}s in: <strong>${yes.filter(p => p.position === q).length}</strong></span>`).join("")}</div>
-      <div class="acts"><button type="button" data-do="copy" data-event="${cur}">Copy summary for the group chat</button><button type="button" data-do="off" data-event="${cur}">${off ? "Put it back on" : "Call it off"}</button></div>
-      ${squadLists(p => `<li><span class="no">${p.number}</span><div><b>${esc(p.name)}</b></div>${seg(e, p.number, p.name)}</li>`)}`;
+      <div class="acts">${!off && yes.length + no.length < club.squad.length ? `<a class="btn wa" target="_blank" rel="noopener" href="${esc("https://wa.me/?text=" + encodeURIComponent(chase(e)))}">Chase on WhatsApp</a>` : ""}<button type="button" data-do="copy" data-event="${cur}">Copy summary for the group chat</button><button type="button" data-do="off" data-event="${cur}">${off ? "Put it back on" : "Call it off"}</button></div>
+      ${squadLists(p => `<li><span class="no">${p.number}</span><div><b>${esc(p.name)}</b></div>${seg(e, p.number, p.name)}</li>`)}${staff.length ? `<h3>Staff</h3><p style="margin:0 0 8px">Not counted in the numbers above.</p><ul class="list">${staff.map(m => `<li><span class="no"></span><div><b>${esc(m.name)}</b></div>${seg(e, m.player, m.name)}</li>`).join("")}</ul>` : ""}`;
   },
   att() {
     const evs = pastTraining(); if (!evs.length) { $("t-detail").textContent = "The register opens on the first Wednesday of the season."; return; }
@@ -98,22 +134,66 @@ const draw = {
       ${squadLists(p => { const n = done.filter(e => there(e.id, p.number)).length, said = answers[`${cur}_${p.number}`], here = !!there(cur, p.number);
         return `<li><span class="no">${p.number}</span><div><b>${esc(p.name)}</b><small>${done.length ? `${Math.round(n / done.length * 100)}% this season (${n} of ${done.length})` : "No sessions yet"}${said ? ` · Said ${said}` : ""}</small></div><button type="button" id="att-${cur}-${p.number}" class="${here ? "on-in" : ""}" data-came="${p.number}" data-event="${cur}" aria-pressed="${here}" aria-label="${esc(p.name)} was there"${off || !loaded.has("attendance") ? " disabled" : ""}>${here ? "There" : "Tick"}</button></li>`; })}`;
   },
+  team() {
+    const evs = upcoming().filter(e => e.kind === "match"), box = $("x-detail");
+    if (locked.has("teams")) { $("x-pick").innerHTML = ""; box.innerHTML = `<p class="note">This tab opens once the new rules are published in Firebase.</p>`; return; }
+    if (!evs.length) { $("x-pick").innerHTML = ""; box.textContent = "No fixtures coming up."; return; }
+    const cur = evs.some(e => e.id === teamSel) ? teamSel : firstOn(evs), e = evs.find(x => x.id === cur), t = pickFor(cur), said = n => answers[`${cur}_${n}`];
+    teamSel = cur;
+    $("x-pick").innerHTML = pills(evs, cur, x => { const p = pickFor(x.id); return p.start.length ? `${p.start.length} of 11` : "Not picked"; });
+    const rest = club.squad.filter(p => said(p.number) !== "in").length;
+    const row = p => { const s = said(p.number), picked = t.start.includes(p.number) || t.subs.includes(p.number);
+      return `<li><span class="no">${p.number}</span><div><b>${esc(p.name)}</b><small${picked && s === "out" ? ' class="off"' : ""}>${s ? `Said ${s}` : "No reply"}</small></div><div class="seg" role="group" aria-label="${esc(p.name)}">${[["start", "Start"], ["subs", "Sub"]].map(([k, l]) =>
+        `<button type="button" class="${k === "subs" ? "sub" : k}" id="x-${p.number}-${k}" data-team="${k}" data-number="${p.number}" aria-pressed="${t[k].includes(p.number)}"${loaded.has("teams") ? "" : " disabled"}>${l}</button>`).join("")}</div></li>`; };
+    const list = club.squad.filter(p => showAll || said(p.number) === "in" || t.start.includes(p.number) || t.subs.includes(p.number));
+    box.innerHTML = `<h2 style="margin-top:0">${esc(e.title)}</h2><p style="margin:0">${label(e)} · ${esc(e.info)}</p>
+      <div class="figs two"><div><b>${t.start.length}</b>of 11 starting</div><div><b>${t.subs.length}</b>subs</div></div>
+      <div class="acts"><button type="button" class="red" data-do="graphic"${t.start.length === 11 ? "" : " disabled"}>Make line-up graphic</button>${rest ? `<button type="button" data-do="all">${showAll ? "Only show players who said In" : "Show everyone"}</button>` : ""}</div>
+      ${list.length ? squadLists(row, list) : `<p>Nobody has said In yet. Tap Show everyone to pick from the whole squad.</p>`}`;
+  },
+  fees() {
+    $("f-rules").hidden = !locked.has("charges"); $("f-body").hidden = locked.has("charges");
+    if (locked.has("charges")) return;
+    const debts = {}; let owed = 0, paid = 0;
+    for (const c of charges) for (const [n, o] of Object.entries(c.owed)) { if (o.paid) { paid += c.amount; continue; } owed += c.amount; const k = `${n}|${o.name}`, d = debts[k] ||= { name: o.name, total: 0, what: [] }; d.total += c.amount; d.what.push(c.title); }
+    const list = Object.values(debts).sort((a, b) => b.total - a.total || a.name.localeCompare(b.name));
+    $("f-top").innerHTML = !loaded.has("charges") ? "<p>Loading…</p>" : `<div class="figs two"><div><b>${money(owed)}</b>still to come</div><div><b>${money(paid)}</b>paid</div></div>
+      <h2>Who owes</h2><ul class="list owes">${list.map(d => `<li><div><b>${esc(d.name)}</b><small>${esc(d.what.join(", "))}</small></div><strong>${money(d.total)}</strong></li>`).join("") || `<li class="empty">${charges.length ? "Everyone has paid" : "Nothing to collect yet"}</li>`}</ul>`;
+    if (document.activeElement !== $("c-who")) { const was = $("c-who").value; $("c-who").innerHTML = payers().map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join(""); if ([...$("c-who").options].some(o => o.value === was)) $("c-who").value = was; }
+    const c = charges.find(x => x.id === chargeSel) || charges[0]; chargeSel = c?.id;
+    const count = x => { const o = Object.values(x.owed); return `${o.filter(y => y.paid).length} of ${o.length} paid`; };
+    $("f-pick").innerHTML = charges.map(x => `<button type="button" id="fees-pick-${esc(x.id)}" data-charge="${esc(x.id)}" aria-pressed="${x === c}">${esc(x.title)}<span>${money(x.amount)} each</span><span>${count(x)}</span></button>`).join("");
+    if (!c) { $("f-detail").innerHTML = ""; return; }
+    if ($("f-detail").contains(document.activeElement) && document.activeElement.id === "c-add") return;
+    const people = Object.entries(c.owed).sort((a, b) => a[1].name.localeCompare(b[1].name)), others = club.squad.filter(p => !c.owed[p.number]);
+    $("f-detail").innerHTML = `<h3 style="color:var(--ink);margin-top:0">${esc(c.title)}</h3><p style="margin:0 0 8px">${money(c.amount)} each · ${count(c)}</p><ul class="list people">${people.map(([n, o]) => `<li><div><b>${esc(o.name)}</b></div><div class="acts"><button type="button" id="fee-${n}" class="${o.paid ? "on-in" : ""}" data-do="paid" data-number="${n}" aria-pressed="${o.paid}">${o.paid ? "Paid" : "Mark paid"}</button><button type="button" data-do="unowe" data-number="${n}">Remove</button></div></li>`).join("") || `<li class="empty">Nobody is on this one yet</li>`}</ul>
+      ${others.length ? `<div class="adder"><label for="c-add">Add a player</label><select id="c-add"><option value="">Pick a player</option>${others.map(p => `<option value="${p.number}">${esc(p.name)}</option>`).join("")}</select></div>` : ""}
+      <div class="acts" style="margin-top:20px"><button type="button" data-do="uncharge">Delete this payment</button></div>`;
+  },
   people() {
-    const who = n => { const p = club.squad.find(x => x.number === n); return p ? `#${n} ${p.name}` : n == null ? "Not a player" : `#${n}`; };
+    const who = n => { const p = club.squad.find(x => x.number === n); return p ? `#${n} ${p.name}` : n == null || n > STAFF ? "Not a player" : `#${n}`; };
     $("reqs").innerHTML = requests.map(r => { const taken = r.player != null && members.find(m => m.player === r.player);
       return `<li><div><b>${esc(r.name)}</b><small>${esc(r.email)} · ${esc(who(r.player))}</small>${taken ? `<small class="off">${esc(taken.email)} already signs in as this player</small>` : ""}</div><div class="acts">
-      ${r.player != null ? `<button type="button" class="red" data-do="let" data-role="player" data-id="${esc(r.id)}">Let in</button>` : ""}${owner ? `<button type="button" data-do="let" data-role="manager" data-id="${esc(r.id)}">Let in as manager</button>` : ""}<button type="button" data-do="refuse" data-id="${esc(r.id)}">Refuse</button></div></li>`; }).join("") || `<li class="empty">Nobody is waiting</li>`;
+      <button type="button" class="red" data-do="let" data-role="player" data-id="${esc(r.id)}">${r.player == null ? "Let in, same access as players" : "Let in"}</button>${owner ? `<button type="button" data-do="let" data-role="manager" data-id="${esc(r.id)}">Let in as manager</button>` : ""}<button type="button" data-do="refuse" data-id="${esc(r.id)}">Refuse</button></div></li>`; }).join("") || `<li class="empty">Nobody is waiting</li>`;
     $("mems").innerHTML = members.map(m => `<li><div><b>${esc(m.name)}</b><small>${esc(m.email)} · ${esc(who(m.player))}${m.role === "manager" ? " · Manager" : ""}</small></div><div class="acts">
       ${owner ? `<button type="button" data-do="role" data-id="${esc(m.id)}">${m.role === "manager" ? "Remove as manager" : "Make manager"}</button>` : ""}${owner || m.role === "player" ? `<button type="button" data-do="remove" data-id="${esc(m.id)}">Remove</button>` : ""}</div></li>`).join("") || `<li class="empty">Nobody yet</li>`;
   }
 };
-const PANELS = { mine: "My answers", avail: "Availability", att: "Attendance", people: "People" };
+const PANELS = { mine: "My answers", avail: "Availability", team: "Team", att: "Attendance", fees: "Fees", people: "People" };
+// A redraw between pressing and letting go would swallow the tap, so an update that arrives then waits.
+let pressed = false, waiting = false;
+const release = () => setTimeout(() => { pressed = false; if (waiting) render(); }, 60);
+addEventListener("pointerdown", () => pressed = true, true);
+addEventListener("click", () => pressed = false, true);
+for (const t of ["pointerup", "pointercancel"]) addEventListener(t, release, true);
 function render() {
+  if (pressed) { waiting = true; return; }
+  waiting = false;
   if ($("v-app").hidden) return;
-  const tabs = [...(member?.player != null ? ["mine"] : []), ...(manager ? ["avail", "att", "people"] : [])];
+  const tabs = [...(member?.player != null ? ["mine"] : []), ...(manager ? ["avail", "team", "att", "fees", "people"] : [])];
   if (!tabs.includes(tab)) tab = manager ? "avail" : tabs[0];
   $("tabs").hidden = tabs.length < 2;
-  const focus = document.activeElement?.id, x = ["a-pick", "t-pick", "tabs"].map(i => [i, $(i).scrollLeft]);
+  const focus = document.activeElement?.id, x = ["a-pick", "t-pick", "x-pick", "f-pick", "tabs"].map(i => [i, $(i).scrollLeft]);
   $("tabs").innerHTML = tabs.map(t => `<button type="button" id="tab-${t}" data-tab="${t}" aria-pressed="${t === tab}">${PANELS[t]}${t === "people" && requests.length ? ` (${requests.length})` : ""}</button>`).join("");
   for (const t in PANELS) $("p-" + t).hidden = t !== tab;
   if (tab) draw[tab]();
@@ -122,8 +202,8 @@ function render() {
 }
 
 /* ---------- who is this, and what may they see ---------- */
-const listen = (ref, put) => stops.push(fb.onSnapshot(ref, s => { put(s); render(); }, () => say("The connection was lost. Reload the page to carry on.")));
-const stopAll = () => { stops.forEach(f => f()); stops = []; loaded = new Set(); answers = {}; sessions = {}; came = {}; training = {}; members = []; requests = []; };
+const listen = (ref, put, name) => stops.push(fb.onSnapshot(ref, s => { put(s); render(); }, e => name && e.code === "permission-denied" ? (locked.add(name), render()) : say("The connection was lost. Reload the page to carry on.")));
+const stopAll = () => { stops.forEach(f => f()); stops = []; loaded = new Set(); answers = {}; sessions = {}; came = {}; training = {}; members = []; requests = []; teams = {}; charges = []; locked = new Set(); };
 const allowed = async p => { try { await p(); return true; } catch (e) { if (e.code === "permission-denied") return false; throw e; } };
 let opened = "";
 function openApp() {
@@ -139,6 +219,8 @@ function openApp() {
     const list = s => s.docs.map(d => ({ ...d.data(), id: d.id })).sort((a, b) => a.name.localeCompare(b.name));
     listen(col("attendance"), s => { came = {}; s.forEach(d => came[d.id] = true); loaded.add("attendance"); });
     listen(at("public/attendance"), s => { if (!loaded.has("board")) shareBest(); board = s.data(); loaded.add("board"); });
+    listen(col("teams"), s => { teams = {}; s.forEach(d => teams[d.id] = d.data()); loaded.add("teams"); }, "teams");
+    listen(col("charges"), s => { charges = s.docs.map(d => ({ ...d.data(), id: d.id })).sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title)); loaded.add("charges"); }, "charges");
     listen(col("members"), s => { members = list(s); });
     listen(col("requests"), s => { requests = list(s); });
   }
@@ -225,21 +307,39 @@ const summary = id => {
 let sure = null;   // Remove and Refuse ask for a second tap
 $("v-app").addEventListener("click", async ev => {
   const b = ev.target.closest("button"); if (!b) return;
-  const { tab: t, pick, answer, event, player, came: n, do: act, id } = b.dataset;
+  const { tab: t, pick, answer, event, player, came: n, do: act, id, team, number, charge } = b.dataset;
   if (t) { tab = t; say(""); return render(); }
-  if (pick) { if (tab === "avail") sel = pick; else attSel = pick; say(""); return render(); }
+  if (pick) { if (tab === "avail") sel = pick; else if (tab === "team") { teamSel = pick; $("x-graphic").innerHTML = ""; } else attSel = pick; say(""); return render(); }
+  if (charge) { chargeSel = charge; say(""); return render(); }
+  if (team) return choose(team, +number);
   if (answer) return mark(event, +player, answer);
   if (n) return setOrClear(`attendance/${event}_${n}`, came[`${event}_${n}`] ? null : { event, player: +n }).then(shareBest);
   if (act === "off") { if (tab === "avail") sel = event; else attSel = event; return setOrClear("sessions/" + event, sessions[event] ? null : { off: true }).then(shareBest); }
   if (act === "copy") { const text = summary(event); try { await navigator.clipboard.writeText(text); b.textContent = "Copied"; } catch { say(text); } return; }
-  if ((act === "remove" || act === "refuse") && sure !== b) { sure = b; b.textContent = "Tap again to confirm"; return; }
+  if (["remove", "refuse", "uncharge", "unowe"].includes(act) && sure !== b) { sure = b; b.textContent = "Tap again to confirm"; return; }
   sure = null;
+  if (act === "all") { showAll = !showAll; return render(); }
+  if (act === "graphic") { const t = pickFor(teamSel), e = upcoming().find(x => x.id === teamSel), who = ns => club.squad.filter(p => ns.includes(p.number)).sort((a, b) => POS.indexOf(a.position) - POS.indexOf(b.position) || a.number - b.number);
+    return lineupGraphic($("x-graphic"), { title: e.title, when: label(e), info: `${e.home ? "Home" : "Away"} · Kick-off ${e.ko}`, date: e.date, start: who(t.start), subs: who(t.subs) }); }
+  const c = charges.find(x => x.id === chargeSel);
+  if (act === "paid" && c) return direct(() => fb.updateDoc(at("charges/" + c.id), { [`owed.${number}.paid`]: !c.owed[number].paid }));
+  if (act === "unowe" && c) return direct(() => fb.updateDoc(at("charges/" + c.id), { [`owed.${number}`]: fb.deleteField() }));
+  if (act === "uncharge" && c) return direct(() => fb.deleteDoc(at("charges/" + c.id)));
   const m = members.find(x => x.id === id), r = requests.find(x => x.id === id);
-  if (act === "let" && r) return save("people", () => { const w = fb.writeBatch(db); w.set(at("members/" + id), { name: r.name, email: r.email, player: r.player, role: b.dataset.role }); w.delete(at("requests/" + id)); return w.commit(); });
+  if (act === "let" && r) return save("people", () => { const w = fb.writeBatch(db); w.set(at("members/" + id), { name: r.name, email: r.email, player: r.player ?? (b.dataset.role === "player" ? staffNumber() : null), role: b.dataset.role }); w.delete(at("requests/" + id)); return w.commit(); });
   if (act === "refuse") return setOrClear("requests/" + id, null);
   if (act === "remove") return setOrClear("members/" + id, null);
-  if (act === "role" && m) return setOrClear("members/" + id, { name: m.name, email: m.email, player: m.player, role: m.role === "manager" ? "player" : "manager" });
+  if (act === "role" && m) return setOrClear("members/" + id, { name: m.name, email: m.email, player: m.player ?? staffNumber(), role: m.role === "manager" ? "player" : "manager" });
 });
+
+$("p-fees").addEventListener("change", ev => { if (ev.target.id !== "c-add" || !ev.target.value) return;
+  const p = club.squad.find(x => x.number === +ev.target.value); ev.target.blur(); direct(() => fb.updateDoc(at("charges/" + chargeSel), { [`owed.${p.number}`]: { name: p.name, paid: false } })); });
+$("f-charge").onsubmit = ev => { ev.preventDefault();
+  const title = $("c-title").value.trim(), raw = $("c-amount").value.trim().replace(/^£\s*/, ""), amount = Math.round(+raw * 100);
+  if (!title) return; if (!/^\d+(\.\d{1,2})?$/.test(raw) || amount < 1 || amount > 100000) return say("Type the amount in pounds, like 5 or 7.50.");
+  const ref = fb.doc(fb.collection(db, "charges")); chargeSel = ref.id;
+  direct(() => fb.setDoc(ref, { title, amount, date: iso(today()), owed: Object.fromEntries(payersOf($("c-who").value).map(p => [p.number, { name: p.name, paid: false }])) }));
+  $("c-title").value = ""; };
 
 /* ---------- start ---------- */
 if (!config) notice("The player portal is being set up. Check back soon.");

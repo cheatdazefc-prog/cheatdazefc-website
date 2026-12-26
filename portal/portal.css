@@ -46,3 +46,10 @@ label{display:block;margin:12px 0 4px;font-weight:600}
 .people li{grid-template-columns:minmax(0,1fr) auto}.people .acts{margin:0;justify-content:flex-end}
 #msg{min-height:24px;margin-block:16px 48px;white-space:pre-line}
 @media(max-width:560px){.mine li,.people li{grid-template-columns:44px minmax(0,1fr)}.mine .seg{grid-column:2}.mine .seg button{flex:1}.people li{grid-template-columns:minmax(0,1fr)}.people .acts{justify-content:flex-start}.squad li{grid-template-columns:34px minmax(0,1fr) auto;gap:8px}}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:10px;border:1px solid rgba(251,249,249,.35);background:var(--card);color:inherit;font-weight:600;text-decoration:none}
+.btn.wa{background:var(--in);border-color:var(--in)}
+.seg .start[aria-pressed=true],.seg .sub[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+#x-graphic img{display:block;width:min(100%,420px);border-radius:12px;margin:16px 0 8px}
+.owes li{grid-template-columns:minmax(0,1fr) auto}.owes strong{font:800 26px/1 var(--h)}
+.figs.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.adder{max-width:440px;margin-top:20px}

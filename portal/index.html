@@ -65,6 +65,23 @@
     <div id="p-mine" hidden><h1 id="hello"></h1><p id="todo"></p><h2>Training</h2><ul class="list mine" id="m-train"></ul><h2>Match days</h2><ul class="list mine" id="m-match"></ul></div>
     <div id="p-avail" hidden><h1>Availability</h1><p>Players answer for themselves. Tap In or Out to answer for someone, or tap again to clear it.</p><div class="pick" id="a-pick"></div><div id="a-detail"></div></div>
     <div id="p-att" hidden><h1>Training attendance</h1><p>Tap everyone who turned up. A session counts once at least one player is ticked. Called-off sessions never count.</p><div class="pick" id="t-pick"></div><div id="t-detail"></div></div>
+    <div id="p-team" hidden><h1>Team picker</h1><p>Only managers see this. Pick 11 to start and your subs, then make the line-up graphic for Instagram.</p><div class="pick" id="x-pick"></div><div id="x-detail"></div><div id="x-graphic"></div></div>
+    <div id="p-fees" hidden>
+      <h1>Subs and match fees</h1>
+      <p>Only managers see this. It keeps a record of who has paid. It doesn't take payments.</p>
+      <div id="f-rules" class="note" hidden>This tab opens once the new rules are published in Firebase.</div>
+      <div id="f-body">
+        <div id="f-top"></div>
+        <h2>Add a payment to collect</h2>
+        <form id="f-charge" class="card">
+          <label for="c-title">What for</label><input id="c-title" maxlength="60" placeholder="January subs" required>
+          <label for="c-amount">Amount each (£)</label><input id="c-amount" inputmode="decimal" autocomplete="off" required>
+          <label for="c-who">Who pays</label><select id="c-who"></select>
+          <button type="submit" class="red">Add</button>
+        </form>
+        <h2>Payments</h2><div class="pick" id="f-pick"></div><div id="f-detail"></div>
+      </div>
+    </div>
     <div id="p-people" hidden>
       <h1>People</h1>
       <h2>Waiting to be let in</h2><ul class="list people" id="reqs"></ul>
