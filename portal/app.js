@@ -1,6 +1,7 @@
 import { config } from "./config.js";
 import * as fb from "./firebase.js";
 import { lineupGraphic } from "./lineup.js";
+import { readList, matchName, guestKey, pence } from "./fees-list.js";
 
 const TRAINING_DAY = 3, WEEKS = 6;   // 3 = Wednesday
 const POS = ["Goalkeeper", "Defender", "Midfielder", "Forward"];
@@ -13,7 +14,7 @@ const show = v => { for (const s of document.querySelectorAll("main>section")) s
 
 let club, auth, db, user = null;
 let member = null, asked = null, manager = false, owner = false, changing = false;
-let answers = {}, sessions = {}, came = {}, training = {}, members = [], requests = [], teams = {}, charges = [], locked = new Set();
+let answers = {}, sessions = {}, came = {}, training = {}, members = [], requests = [], teams = {}, charges = [], standard = {}, locked = new Set();
 let teamSel = null, chargeSel = null, showAll = false;
 let tab = "", sel = null, attSel = null, loaded = new Set(), stops = [];
 
@@ -83,18 +84,35 @@ function choose(k, n) {
   $("x-graphic").innerHTML = "";
   direct(() => fb.setDoc(at("teams/" + teamSel), { event: teamSel, ...next }));
 }
+// Fees. A payment has one amount, and a person on it can have their own instead. When a pasted list gives someone's
+// whole debt, what they hadn't paid on older payments is marked as moved to the list, so it isn't counted twice.
+// The club's usual amounts are kept in charges/standard, where only managers can read them.
+const USUAL = { monthly: "Monthly fee", yellow: "Yellow card", red: "Red card" };
+const dueOn = (c, o) => o.amount ?? c.amount;
+const moved = (n, o) => !o.paid && o.moved ? charges.find(c => c.id === o.moved && c.owed[n]) : null;
+const unpaid = (n, skip) => charges.filter(c => c.id !== skip && c.owed[n] && !c.owed[n].paid && !moved(n, c.owed[n]));
+const usualDoc = amounts => ({ title: "Usual amounts", amount: amounts.monthly || 1, date: iso(today()), owed: amounts });
+// Everyone who can owe money: the squad, and anyone else already on a payment (such as a player who has left).
+function payable() {
+  const out = club.squad.map(p => ({ key: String(p.number), name: p.name }));
+  for (const c of charges) for (const [key, o] of Object.entries(c.owed)) if (!out.some(p => p.key === key)) out.push({ key, name: o.name });
+  return out;
+}
+
 // Ready-made groups for a new payment: the squad, a picked team, or who came to a recent training session.
 function payers() {
   const from = today(); from.setDate(from.getDate() - 28);
   const near = id => day(id.slice(2, 12)) >= from, when = id => label({ date: id.slice(2, 12) });
   const sessions = [...new Set(Object.keys(came).map(k => k.slice(0, 12)))].filter(near);
-  return [["all", "Everyone in the squad"], ["none", "I'll add players one by one"],
+  return [["", "Pick who pays"], ["all", "Everyone in the squad"], ["none", "I'll add players one by one"],
     ...Object.keys(teams).filter(id => near(id) && teams[id].start.length).sort().reverse().map(id => ["team:" + id, `Team picked for ${when(id)}`]),
-    ...sessions.sort().reverse().map(id => ["came:" + id, `Came to training on ${when(id)}`])];
+    ...sessions.sort().reverse().map(id => ["came:" + id, `Came to training on ${when(id)}`]),
+    ...payable().sort((a, b) => a.name.localeCompare(b.name)).map(p => ["p:" + p.key, p.name])];
 }
 function payersOf(v) {
   if (v === "all") return club.squad; if (v === "none") return [];
   const [kind, id] = v.split(":"), t = pickFor(id);
+  if (kind === "p") return payable().filter(p => p.key === id).map(p => ({ number: p.key, name: p.name }));
   return club.squad.filter(p => kind === "team" ? t.start.includes(p.number) || t.subs.includes(p.number) : came[`${id}_${p.number}`]);
 }
 
@@ -155,19 +173,23 @@ const draw = {
     $("f-rules").hidden = !locked.has("charges"); $("f-body").hidden = locked.has("charges");
     if (locked.has("charges")) return;
     const debts = {}; let owed = 0, paid = 0;
-    for (const c of charges) for (const [n, o] of Object.entries(c.owed)) { if (o.paid) { paid += c.amount; continue; } owed += c.amount; const k = `${n}|${o.name}`, d = debts[k] ||= { name: o.name, total: 0, what: [] }; d.total += c.amount; d.what.push(c.title); }
+    for (const c of charges) for (const [n, o] of Object.entries(c.owed)) { if (moved(n, o)) continue; const due = dueOn(c, o); if (o.paid) { paid += due; continue; } owed += due; const k = `${n}|${o.name}`, d = debts[k] ||= { name: o.name, total: 0, what: [] }; d.total += due; d.what.push(c.title); }
     const list = Object.values(debts).sort((a, b) => b.total - a.total || a.name.localeCompare(b.name));
     $("f-top").innerHTML = !loaded.has("charges") ? "<p>Loading…</p>" : `<div class="figs two"><div><b>${money(owed)}</b>still to come</div><div><b>${money(paid)}</b>paid</div></div>
       <h2>Who owes</h2><ul class="list owes">${list.map(d => `<li><div><b>${esc(d.name)}</b><small>${esc(d.what.join(", "))}</small></div><strong>${money(d.total)}</strong></li>`).join("") || `<li class="empty">${charges.length ? "Everyone has paid" : "Nothing to collect yet"}</li>`}</ul>`;
     if (document.activeElement !== $("c-who")) { const was = $("c-who").value; $("c-who").innerHTML = payers().map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join(""); if ([...$("c-who").options].some(o => o.value === was)) $("c-who").value = was; }
     const c = charges.find(x => x.id === chargeSel) || charges[0]; chargeSel = c?.id;
-    const count = x => { const o = Object.values(x.owed); return `${o.filter(y => y.paid).length} of ${o.length} paid`; };
-    $("f-pick").innerHTML = charges.map(x => `<button type="button" id="fees-pick-${esc(x.id)}" data-charge="${esc(x.id)}" aria-pressed="${x === c}">${esc(x.title)}<span>${money(x.amount)} each</span><span>${count(x)}</span></button>`).join("");
+    $("c-std").innerHTML = Object.entries(USUAL).filter(([k]) => standard[k]).map(([k, t]) => `<button type="button" id="std-use-${k}" data-do="usual" data-number="${k}">${t} ${money(standard[k])}</button>`).join("");
+    for (const k in USUAL) if (!$("f-std").contains(document.activeElement)) $("std-" + k).value = standard[k] ? money(standard[k]).slice(1) : "";
+    const live = x => Object.entries(x.owed).filter(([n, o]) => !moved(n, o)).map(e => e[1]);
+    const count = x => { const o = live(x); return `${o.filter(y => y.paid).length} of ${o.length} paid`; };
+    const price = x => { const all = Object.values(x.owed); return all.length === 1 ? `${esc(all[0].name)}, ${money(dueOn(x, all[0]))}` : all.some(o => dueOn(x, o) !== x.amount) ? `${money(live(x).reduce((n, o) => n + (o.paid ? 0 : dueOn(x, o)), 0))} still to come` : `${money(x.amount)} each`; };
+    $("f-pick").innerHTML = charges.map(x => `<button type="button" id="fees-pick-${esc(x.id)}" data-charge="${esc(x.id)}" aria-pressed="${x === c}">${esc(x.title)}<span>${price(x)}</span><span>${count(x)}</span></button>`).join("");
     if (!c) { $("f-detail").innerHTML = ""; return; }
-    if ($("f-detail").contains(document.activeElement) && document.activeElement.id === "c-add") return;
-    const people = Object.entries(c.owed).sort((a, b) => a[1].name.localeCompare(b[1].name)), others = club.squad.filter(p => !c.owed[p.number]);
-    $("f-detail").innerHTML = `<h3 style="color:var(--ink);margin-top:0">${esc(c.title)}</h3><p style="margin:0 0 8px">${money(c.amount)} each · ${count(c)}</p><ul class="list people">${people.map(([n, o]) => `<li><div><b>${esc(o.name)}</b></div><div class="acts"><button type="button" id="fee-${n}" class="${o.paid ? "on-in" : ""}" data-do="paid" data-number="${n}" aria-pressed="${o.paid}">${o.paid ? "Paid" : "Mark paid"}</button><button type="button" data-do="unowe" data-number="${n}">Remove</button></div></li>`).join("") || `<li class="empty">Nobody is on this one yet</li>`}</ul>
-      ${others.length ? `<div class="adder"><label for="c-add">Add a player</label><select id="c-add"><option value="">Pick a player</option>${others.map(p => `<option value="${p.number}">${esc(p.name)}</option>`).join("")}</select></div>` : ""}
+    if ($("f-detail").contains(document.activeElement) && document.activeElement.matches("input, select")) return;
+    const people = Object.entries(c.owed).sort((a, b) => a[1].name.localeCompare(b[1].name)), others = payable().filter(p => !c.owed[p.key]);
+    $("f-detail").innerHTML = `<h3 style="color:var(--ink);margin-top:0">${esc(c.title)}</h3><p style="margin:0 0 8px">${price(c)} · ${count(c)}</p><ul class="list people">${people.map(([n, o]) => moved(n, o) ? `<li><div><b>${esc(o.name)}</b><small>${money(dueOn(c, o))}, now part of ${esc(moved(n, o).title)}</small></div></li>` : `<li><div><b>${esc(o.name)}</b>${o.paid ? `<small>${money(dueOn(c, o))}</small>` : ""}</div><div class="acts">${o.paid ? "" : `<span class="pay">£<input id="amt-${n}" data-amount="${n}" inputmode="decimal" autocomplete="off" aria-label="${esc(o.name)} owes" value="${money(dueOn(c, o)).slice(1)}"></span>`}<button type="button" id="fee-${n}" class="${o.paid ? "on-in" : ""}" data-do="paid" data-number="${n}" aria-pressed="${o.paid}">${o.paid ? "Paid" : "Mark paid"}</button><button type="button" data-do="unowe" data-number="${n}">Remove</button></div></li>`).join("") || `<li class="empty">Nobody is on this one yet</li>`}</ul>
+      ${others.length ? `<div class="adder"><label for="c-add">Add a player</label><select id="c-add"><option value="">Pick a player</option>${others.map(p => `<option value="${esc(p.key)}">${esc(p.name)}</option>`).join("")}</select></div>` : ""}
       <div class="acts" style="margin-top:20px"><button type="button" data-do="uncharge">Delete this payment</button></div>`;
   },
   people() {
@@ -203,7 +225,7 @@ function render() {
 
 /* ---------- who is this, and what may they see ---------- */
 const listen = (ref, put, name) => stops.push(fb.onSnapshot(ref, s => { put(s); render(); }, e => name && e.code === "permission-denied" ? (locked.add(name), render()) : say("The connection was lost. Reload the page to carry on.")));
-const stopAll = () => { stops.forEach(f => f()); stops = []; loaded = new Set(); answers = {}; sessions = {}; came = {}; training = {}; members = []; requests = []; teams = {}; charges = []; locked = new Set(); };
+const stopAll = () => { stops.forEach(f => f()); stops = []; loaded = new Set(); answers = {}; sessions = {}; came = {}; training = {}; members = []; requests = []; teams = {}; charges = []; standard = {}; locked = new Set(); };
 const allowed = async p => { try { await p(); return true; } catch (e) { if (e.code === "permission-denied") return false; throw e; } };
 let opened = "";
 function openApp() {
@@ -220,7 +242,7 @@ function openApp() {
     listen(col("attendance"), s => { came = {}; s.forEach(d => came[d.id] = true); loaded.add("attendance"); });
     listen(at("public/attendance"), s => { if (!loaded.has("board")) shareBest(); board = s.data(); loaded.add("board"); });
     listen(col("teams"), s => { teams = {}; s.forEach(d => teams[d.id] = d.data()); loaded.add("teams"); }, "teams");
-    listen(col("charges"), s => { charges = s.docs.map(d => ({ ...d.data(), id: d.id })).sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title)); loaded.add("charges"); }, "charges");
+    listen(col("charges"), s => { const all = s.docs.map(d => ({ ...d.data(), id: d.id })); standard = all.find(c => c.id === "standard")?.owed || {}; charges = all.filter(c => c.id !== "standard").sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title)); loaded.add("charges"); }, "charges");
     listen(col("members"), s => { members = list(s); });
     listen(col("requests"), s => { requests = list(s); });
   }
@@ -321,6 +343,10 @@ $("v-app").addEventListener("click", async ev => {
   if (act === "all") { showAll = !showAll; return render(); }
   if (act === "graphic") { const t = pickFor(teamSel), e = upcoming().find(x => x.id === teamSel), who = ns => club.squad.filter(p => ns.includes(p.number)).sort((a, b) => POS.indexOf(a.position) - POS.indexOf(b.position) || a.number - b.number);
     return lineupGraphic($("x-graphic"), { title: e.title, when: label(e), info: `${e.home ? "Home" : "Away"} · Kick-off ${e.ko}`, date: e.date, start: who(t.start), subs: who(t.subs) }); }
+  if (act === "usual") { const month = number === "monthly";
+    $("c-title").value = month ? `${today().toLocaleDateString("en-GB", { month: "long" })} fees` : USUAL[number]; $("c-amount").value = money(standard[number]).slice(1); $("c-who").value = month ? "all" : ""; if (!month) $("c-who").focus(); return; }
+  if (act === "unlist") { $("f-check").hidden = true; return; }
+  if ($("f-detail").contains(document.activeElement)) document.activeElement.blur();   // so the list redraws after this tap
   const c = charges.find(x => x.id === chargeSel);
   if (act === "paid" && c) return direct(() => fb.updateDoc(at("charges/" + c.id), { [`owed.${number}.paid`]: !c.owed[number].paid }));
   if (act === "unowe" && c) return direct(() => fb.updateDoc(at("charges/" + c.id), { [`owed.${number}`]: fb.deleteField() }));
@@ -332,11 +358,58 @@ $("v-app").addEventListener("click", async ev => {
   if (act === "role" && m) return setOrClear("members/" + id, { name: m.name, email: m.email, player: m.player ?? staffNumber(), role: m.role === "manager" ? "player" : "manager" });
 });
 
-$("p-fees").addEventListener("change", ev => { if (ev.target.id !== "c-add" || !ev.target.value) return;
-  const p = club.squad.find(x => x.number === +ev.target.value); ev.target.blur(); direct(() => fb.updateDoc(at("charges/" + chargeSel), { [`owed.${p.number}`]: { name: p.name, paid: false } })); });
+$("p-fees").addEventListener("change", ev => { const el = ev.target, n = el.dataset.amount;
+  if (n) { const amount = pence(el.value); el.blur(); if (!amount) { render(); return say("Type the amount in pounds, like 5 or 7.50."); }
+    return direct(() => fb.updateDoc(at("charges/" + chargeSel), { [`owed.${n}.amount`]: amount })); }
+  if (el.id !== "c-add" || !el.value) return;
+  const p = payable().find(x => x.key === el.value); el.blur(); direct(() => fb.updateDoc(at("charges/" + chargeSel), { [`owed.${p.key}`]: { name: p.name, paid: false } })); });
+$("f-std").onsubmit = ev => { ev.preventDefault(); const amounts = {};
+  for (const k in USUAL) { const raw = $("std-" + k).value.trim(); if (!raw) continue; const n = pence(raw); if (!n) return say("Type the amount in pounds, like 5 or 7.50."); amounts[k] = n; }
+  document.activeElement.blur(); direct(() => fb.setDoc(at("charges/standard"), usualDoc(amounts))); $("f-std-box").open = false; };
+
+/* ---------- a pasted fees list ---------- */
+let pasted = null;
+$("f-list").onsubmit = ev => { ev.preventDefault();
+  pasted = readList($("l-text").value); say("");
+  if (!pasted.rows.length) { $("f-check").hidden = true; return say("I couldn't find any names in that. Put one person on each line."); }
+  const usual = { ...standard, ...pasted.standard }, people = payable(), names = [...people].sort((a, b) => a.name.localeCompare(b.name));
+  $("f-check").innerHTML = `<h2>Check it before saving</h2><label for="k-title">What for</label><input id="k-title" maxlength="60" required value="${esc(pasted.title)}" style="max-width:440px"><p id="k-same"></p>
+    <ul class="list">${pasted.rows.map((r, i) => { const m = matchName(r.name, people), amount = r.amount ?? usual.monthly;
+      return `<li data-row="${i}"><div><b>${esc(r.name)}</b><small>${r.paid ? "Ticked as paid" : r.amount ? `Owes ${money(r.amount)} in total` : `<span class="fix">No tick or amount, so ${amount ? `set to the ${money(amount)} monthly fee` : "type what they owe"}</span>`}</small><small class="fix" data-note></small></div>
+        <select id="k-who-${i}" aria-label="Who is ${esc(r.name)}">${names.map(p => `<option value="${esc(p.key)}"${p === m ? " selected" : ""}>${esc(p.name)}</option>`).join("")}<option value="new"${m ? "" : " selected"}>${esc(r.name)} (not in the squad)</option><option value="">Leave out</option></select>
+        <div class="opts"><span class="pay">£<input id="k-amount-${i}" inputmode="decimal" autocomplete="off" aria-label="Amount for ${esc(r.name)}" value="${amount ? money(amount).slice(1) : ""}"></span><label class="tick"><input type="checkbox" id="k-paid-${i}"${r.paid ? " checked" : ""}>Paid</label></div></li>`; }).join("")}</ul>
+    ${Object.keys(pasted.standard).length ? `<p>Also saves your usual amounts: ${Object.entries(pasted.standard).map(([k, n]) => `${USUAL[k].toLowerCase()} ${money(n)}`).join(", ")}.</p>` : ""}
+    ${pasted.unused.length ? `<p>Not used: ${pasted.unused.map(esc).join(" / ")}</p>` : ""}
+    <p id="k-sum"></p><div class="acts"><button type="submit" class="red">Save this list</button><button type="button" data-do="unlist">Cancel</button></div>`;
+  $("f-check").hidden = false; checkList(); $("f-check").scrollIntoView({ block: "start" }); };
+// What the list on screen would save, with a problem in words if it can't be saved yet.
+function checkList() {
+  const title = $("k-title").value.trim(), same = charges.find(c => c.title.toLowerCase() === title.toLowerCase()), owed = {}, whole = []; let problem = "", due = 0, paid = 0;
+  pasted.rows.forEach((r, i) => { const v = $("k-who-" + i).value, note = document.querySelector(`#f-check [data-row="${i}"] [data-note]`); note.textContent = ""; if (!v) return;
+    const key = v === "new" ? guestKey(r.name) : v, name = v === "new" ? r.name : payable().find(p => p.key === v)?.name || r.name, amount = pence($("k-amount-" + i).value), done = $("k-paid-" + i).checked;
+    if (owed[key]) { note.textContent = `${name} is on this list twice`; problem ||= `${name} is on the list twice. Change or leave out one of them.`; return; }
+    if (!amount) problem ||= `Type an amount for ${r.name}, like 5 or 7.50.`;
+    owed[key] = { name, paid: done, amount }; if (done) paid++; else due += amount || 0;
+    const before = unpaid(key, same?.id), sum = before.reduce((n, c) => n + dueOn(c, c.owed[key]), 0); if (!before.length) return;
+    if (!done && r.amount) { whole.push(key); note.textContent = `Takes the place of ${money(sum)} unpaid on ${before.map(c => c.title).join(", ")}`; }
+    else note.textContent = `Also has ${money(sum)} unpaid on ${before.map(c => c.title).join(", ")}, which stays`; });
+  $("k-same").textContent = same ? `This replaces the ${same.title} you already have, including anything marked paid on it since.` : "";
+  $("k-sum").textContent = `${Object.keys(owed).length} people: ${paid} paid, ${money(due)} still to come.`;
+  if (!Object.keys(owed).length) problem = "Everyone is left out, so there's nothing to save.";
+  return { title, same, owed, whole, problem };
+}
+$("f-check").addEventListener("input", checkList);
+$("f-check").onsubmit = ev => { ev.preventDefault();
+  const { title, same, owed, whole, problem } = checkList(); if (problem) { $("k-sum").textContent = problem; return; } if (!title) return;
+  const ref = same ? at("charges/" + same.id) : fb.doc(fb.collection(db, "charges")), usual = { ...standard, ...pasted.standard }, w = fb.writeBatch(db);
+  w.set(ref, { title, amount: usual.monthly || Object.values(owed)[0].amount, date: same?.date || iso(today()), owed });
+  for (const c of charges) { const old = whole.filter(k => unpaid(k, ref.id).includes(c)); if (old.length) w.update(at("charges/" + c.id), Object.fromEntries(old.map(k => [`owed.${k}.moved`, ref.id]))); }
+  if (Object.keys(pasted.standard).length) w.set(at("charges/standard"), usualDoc(usual));
+  const b = ev.submitter; if (b) b.disabled = true;
+  w.commit().then(() => { chargeSel = ref.id; $("f-check").hidden = true; $("l-text").value = ""; render(); say(`${title} saved.`); $("f-top").scrollIntoView({ block: "start" }); }, () => { if (b) b.disabled = false; say("That didn't save. Check your connection and try again."); }); };
 $("f-charge").onsubmit = ev => { ev.preventDefault();
-  const title = $("c-title").value.trim(), raw = $("c-amount").value.trim().replace(/^£\s*/, ""), amount = Math.round(+raw * 100);
-  if (!title) return; if (!/^\d+(\.\d{1,2})?$/.test(raw) || amount < 1 || amount > 100000) return say("Type the amount in pounds, like 5 or 7.50.");
+  const title = $("c-title").value.trim(), amount = pence($("c-amount").value);
+  if (!title) return; if (!amount) return say("Type the amount in pounds, like 5 or 7.50.");
   const ref = fb.doc(fb.collection(db, "charges")); chargeSel = ref.id;
   direct(() => fb.setDoc(ref, { title, amount, date: iso(today()), owed: Object.fromEntries(payersOf($("c-who").value).map(p => [p.number, { name: p.name, paid: false }])) }));
   $("c-title").value = ""; };

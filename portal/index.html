@@ -72,13 +72,29 @@
       <div id="f-rules" class="note" hidden>This tab opens once the new rules are published in Firebase.</div>
       <div id="f-body">
         <div id="f-top"></div>
+        <h2>Paste a fees list</h2>
+        <p>One person on each line. A tick means they've paid. An amount means everything they owe, so it takes the place of anything unpaid already here.</p>
+        <form id="f-list" class="card">
+          <label for="l-text">Your list</label><textarea id="l-text" rows="7" autocomplete="off"></textarea>
+          <button type="submit" class="red">Check the list</button>
+        </form>
+        <form id="f-check" hidden></form>
         <h2>Add a payment to collect</h2>
         <form id="f-charge" class="card">
+          <div class="acts" id="c-std"></div>
           <label for="c-title">What for</label><input id="c-title" maxlength="60" placeholder="January subs" required>
           <label for="c-amount">Amount each (£)</label><input id="c-amount" inputmode="decimal" autocomplete="off" required>
-          <label for="c-who">Who pays</label><select id="c-who"></select>
+          <label for="c-who">Who pays</label><select id="c-who" required></select>
           <button type="submit" class="red">Add</button>
         </form>
+        <details id="f-std-box"><summary>Usual amounts</summary>
+          <form id="f-std" class="card">
+            <label for="std-monthly">Monthly fee (£)</label><input id="std-monthly" inputmode="decimal" autocomplete="off">
+            <label for="std-yellow">Yellow card fine (£)</label><input id="std-yellow" inputmode="decimal" autocomplete="off">
+            <label for="std-red">Red card fine (£)</label><input id="std-red" inputmode="decimal" autocomplete="off">
+            <button type="submit">Save amounts</button>
+          </form>
+        </details>
         <h2>Payments</h2><div class="pick" id="f-pick"></div><div id="f-detail"></div>
       </div>
     </div>
